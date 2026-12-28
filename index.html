@@ -84,13 +84,21 @@ dl.cita{display:grid;grid-template-columns:auto 1fr;gap:0 26px;margin-top:28px}
 .cita dt,.cita dd{padding:13px 0 9px;border-top:1px solid var(--linea)}
 .cita dd{font:400 23px/1.3 var(--titular);padding-top:10px}
 
-.codigo{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;margin:40px 0 36px;padding:26px 0;border-block:1px solid var(--linea)}
-.codigo b{display:block;font:400 clamp(25px,3.2vw,38px)/1.3 "Courier P",monospace;color:var(--granate);overflow-wrap:anywhere}
-.hoteles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.hotel{background:#fffcf4;padding:28px 22px 20px;display:flex;flex-direction:column;font-size:16px;line-height:1.55}
-.hotel h3{font-size:27px;margin:4px 0 16px}
-.hotel p+p{margin-top:10px}
-.hotel .pie{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:0 20px}
+.aloja{display:grid;grid-template-columns:1fr 1fr;gap:30px clamp(32px,7vw,100px);align-items:end}
+.codigo b{display:block;font:400 clamp(24px,2.7vw,36px)/1.4 "Courier P",monospace;color:var(--granate);overflow-wrap:anywhere}
+.codigo button{font:inherit;background:none;border:0;padding:10px 0;color:var(--granate);text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.hoteles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;margin-top:64px}
+.cuerda{position:absolute;left:0;top:0;width:100%;height:110px;overflow:visible;fill:none;stroke:var(--granate);stroke-width:2.2}
+.cuerda path{vector-effect:non-scaling-stroke}
+.hoteles::before,.hoteles::after{content:"";position:absolute;top:3px;left:-7px;width:14px;height:14px;border-radius:50%;background:var(--granate)}.hoteles::after{left:auto;right:-7px}
+.hotel{padding:49px 12px 0;text-align:center;font-size:16px;line-height:1.55;position:relative}
+.hotel:nth-of-type(2),.hotel:nth-of-type(3){padding-top:94px}
+.llave{display:block;width:150px;margin:0 auto 14px;overflow:visible;transform-origin:50% 0;transition:transform .7s cubic-bezier(.3,1.9,.5,1)}
+.hotel:hover .llave{transform:rotate(5deg)}.hotel:nth-of-type(even):hover .llave{transform:rotate(-5deg)}
+.llave *{stroke-linecap:round;stroke-linejoin:round}
+.hotel h3{font-size:29px;line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.hotel p+p{margin-top:6px}
+.hotel .pie{display:flex;justify-content:center;gap:0 20px;margin-top:4px}
 
 #cuestionario{background:var(--amarillo);color:var(--tinta)}
 #cuestionario .dos{align-items:start;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
@@ -120,7 +128,7 @@ form .boton{width:100%;min-height:56px;font-size:18px}
 footer{background:var(--tinta);color:#fffaf0;text-align:center;padding:64px 22px 48px}
 footer b{font:400 clamp(38px,5vw,60px)/1.1 var(--titular);display:block;margin-bottom:10px}
 
-@media(max-width:1020px){header,header.fija{height:72px;margin-bottom:-72px}header>nav{display:none}header>a:first-child,header.fija>a:first-child{grid-column:2;justify-self:center;align-self:center}header .boton{grid-row:1}details{display:block}details[open] nav{display:flex}.hoteles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1020px){header,header.fija{height:72px;margin-bottom:-72px}header>nav{display:none}header>a:first-child,header.fija>a:first-child{grid-column:2;justify-self:center;align-self:center}header .boton{grid-row:1}details{display:block}details[open] nav{display:flex}}
 @media(max-width:760px),(max-aspect-ratio:1/1){
  #portada{max-height:1000px}
  #portada img{height:min(206vw,96%)}
@@ -143,7 +151,12 @@ footer b{font:400 clamp(38px,5vw,60px)/1.1 var(--titular);display:block;margin-b
  form{margin-inline:-8px}
  #regalo{padding-bottom:150px}
 }
-@media(max-width:560px){.hoteles{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+ .aloja{grid-template-columns:minmax(0,1fr)}.hoteles{grid-template-columns:minmax(0,1fr);gap:44px;margin-top:48px}
+ .cuerda{display:none}.hoteles::before{left:59px;top:-7px;width:2.2px;height:calc(100% - 150px);border-radius:0}.hoteles::after{left:53px;right:auto;top:-14px}
+ .hotel,.hotel:nth-of-type(n){padding:0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 16px;text-align:left;align-items:center}
+ .llave{width:102px;margin:0 auto}.hotel .pie{justify-content:flex-start}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}header{transition:none}}
 </style></head><body>
 
@@ -181,10 +194,9 @@ footer b{font:400 clamp(38px,5vw,60px)/1.1 var(--titular);display:block;margin-b
  <div><p>Para los que ya estéis por las Tierras del Cid, os proponemos unos vinos y unas gildas.</p>
  <dl class="cita"><dt>Día</dt><dd>Viernes, 17 de septiembre</dd><dt>Hora</dt><dd>19:30</dd><dt>Lugar</dt><dd>“El Victoria” (Vermutería Victoria), Plaza Rey San Fernando, 4</dd></dl><a class="enlace" href="https://www.google.com/maps/search/?api=1&query=Vermuter%C3%ADa+Victoria+Plaza+Rey+San+Fernando+4+Burgos" target="_blank" rel="noopener">Abrir en el mapa</a></div></div></section>
 
-<section id="alojamiento"><div class="ancho"><h2>Alojamiento</h2>
- <div class="codigo"><div>Código de descuento del Grupo Rice, válido en los cuatro alojamientos<b id="codigo">BODASORAYAYCARLOS</b></div><button class="boton" type="button" id="copiar">Copiar código</button></div>
- <div class="hoteles" id="hoteles"></div>
- <p style="margin-top:26px">Al reservar, escribid el código en el apartado “CÓDIGO PROMO” de la web del grupo.</p></div></section>
+<section id="alojamiento"><div class="ancho"><div class="aloja"><h2>Alojamiento</h2>
+ <div class="codigo"><p>Código de descuento del Grupo Rice, válido en los cuatro alojamientos. Escribidlo en “CÓDIGO PROMO” al reservar en su web.</p><b id="codigo">BODASORAYAYCARLOS</b><button type="button" id="copiar">Copiar código</button></div></div>
+ <div class="hoteles" id="hoteles"></div></div></section>
 
 <section id="cuestionario"><div class="ancho dos">
  <div><h2>Confirma tu asistencia</h2><p>Rellenad un cuestionario por persona, por favor.</p></div>
@@ -221,7 +233,15 @@ const HOTELES=[
  {n:'Bulevar',c:'Hotel, 3 estrellas',d:'C/ Bonifacio Zamora de Usabel, 1\u00a0A',l:'A unos 10-15 min a pie de la catedral',t:'947 203 000'},
  {n:'Reyes Católicos',c:'Hotel, 4 estrellas',d:'Avda. Reyes Católicos,\u00a030',l:'A algo más de 1 km de la catedral',t:'947 222 300'}];
 const $=id=>document.getElementById(id), form=$('form'), estado=$('estado');
-$('hoteles').innerHTML=HOTELES.map(h=>`<article class="hotel"><p>${h.c}</p><h3>${h.n}</h3><p>${h.d}</p><p>${h.l}</p><p><a href="tel:+34${h.t.replace(/ /g,'')}">${h.t}</a></p><div class="pie"><a class="enlace" href="${WEB}" target="_blank" rel="noopener">Reservar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Rice '+h.n+' '+h.d+' Burgos')}" target="_blank" rel="noopener">Mapa</a></div></article>`).join('');
+// Un llavero de hotel por alojamiento: forma, color y dibujo (escudo, 11, árbol y corona).
+const T='#2b2109',G='#7c1a14',M='#fbf5e6',A='#eec033';
+const LLAVES=[
+ [A,T,'M60 64C78 64 82 76 100 80V122C100 156 78 172 60 182C42 172 20 156 20 122V80C38 76 42 64 60 64Z','<path d="M42 98H78V122C78 138 68 145 60 150C52 145 42 138 42 122ZM60 98V150M42 120H78"/>'],
+ [G,M,'M60 62C76 74 102 96 102 130A42 42 0 0 1 18 130C18 96 44 74 60 62Z','<path d="M43 114L53 106V152M67 114L77 106V152"/>'],
+ [M,T,'M60 64C74 64 84 74 84 88C100 92 104 108 97 120C106 134 96 152 81 152C76 170 44 170 39 152C24 152 14 134 23 120C16 108 20 92 36 88C36 74 46 64 60 64Z','<path d="M60 146V104M60 128L71 117M60 121L50 111M60 92C76 92 84 104 79 115C76 126 44 126 41 115C36 104 44 92 60 92Z"/>'],
+ [A,T,'M60 64C86 64 102 88 102 122C102 156 86 180 60 180C34 180 18 156 18 122C18 88 34 64 60 64Z','<path d="M38 142H82M38 134L33 104L49 118L60 98L71 118L87 104L82 134ZM60 91V90M33 97V96M87 97V96"/>']];
+const llave=(i)=>{const [f,t,p,d]=LLAVES[i],g=i%2?-1:1;return `<svg class="llave" viewBox="0 0 120 200" aria-hidden="true" fill="none" stroke="${T}" stroke-width="1.8"><path d="M60 0V40" stroke="${G}" stroke-width="1.76"/><g transform="rotate(${g*34} 60 50)"><path fill="${M}" fill-rule="evenodd" d="M60 58A17 17 0 0 1 64 91.500V158H76V148H70V142H76V134H64V166H56V91.500A17 17 0 0 1 60 58ZM60 66A9 9 0 1 0 60 84A9 9 0 1 0 60 66Z"/></g><g transform="rotate(${g*-7} 60 50)"><path d="${p}" fill="${f}"/><circle cx="60" cy="76" r="4" fill="${M}"/><g stroke="${t}">${d}</g></g><circle cx="60" cy="56" r="16"/></svg>`};
+$('hoteles').innerHTML='<svg class="cuerda" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10Q500 190 1000 10"/></svg>'+HOTELES.map((h,i)=>`<article class="hotel">${llave(i)}<div><h3>${h.n}</h3><p>${h.c}</p><p>${h.d}</p><p>${h.l}</p><p><a href="tel:+34${h.t.replace(/ /g,'')}">${h.t}</a></p><div class="pie"><a class="enlace" href="${WEB}" target="_blank" rel="noopener">Reservar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Rice '+h.n+' '+h.d+' Burgos')}" target="_blank" rel="noopener">Mapa</a></div></div></article>`).join('');
 
 // Hilo: rodea a la pareja en la portada y baja uniendo las paradas del día.
 const ini=$('inicio'), trazo=$('trazo'), quieto=matchMedia('(prefers-reduced-motion:reduce)');
