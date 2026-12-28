@@ -4,14 +4,15 @@
 const CORREO = "";
 
 const HOJA = "Respuestas";
-const COLUMNAS = ["Fecha", "Nombre", "Asistencia", "Autobús", "Alergias"];
+const COLUMNAS = ["Fecha", "Nombre", "Asistencia", "Autobús", "Alergias", "Preboda", "Plato", "Talla"];
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
   if (p.web) return responder_({ ok: true }); // casilla trampa: es un robot
   const nombre = limpiar_(p.nombre, 120);
   if (!nombre || !["Sí", "No"].includes(p.asistencia)) return responder_({ ok: false });
-  const datos = [nombre, p.asistencia, limpiar_(p.autobus, 30), limpiar_(p.alergias, 1000)];
+  const datos = [nombre, p.asistencia, limpiar_(p.autobus, 30), limpiar_(p.v ? p.dieta : p.alergias, 1000),
+    limpiar_(p.preboda, 10), limpiar_(p.plato, 20), limpiar_(p.talla, 10)];
 
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -54,8 +55,8 @@ function hoja_() {
   let h = libro.getSheetByName(HOJA);
   if (!h) {
     h = libro.insertSheet(HOJA);
-    h.appendRow(COLUMNAS);
     h.setFrozenRows(1);
   }
+  h.getRange(1, 1, 1, COLUMNAS.length).setValues([COLUMNAS]);
   return h;
 }
