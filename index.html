@@ -1,70 +1,75 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Soraya y Carlos</title>
-<meta name="claude:search" content="Web de boda de Soraya y Carlos, 18 de septiembre de 2027 en Burgos. Los invitados consultan la línea temporal del día, la víspera, los hoteles con código de descuento y los detalles, y confirman su asistencia. Diseño en marfil, verde oliva y terracota con un hilo que recorre la página. Invitación de boda, RSVP.">
+<meta name="claude:search" content="Web de boda de Soraya y Carlos, 18 de septiembre de 2027 en Burgos. Los invitados consultan la línea temporal del día, la víspera, los hoteles con código de descuento y los detalles, y confirman su asistencia. Diseño en amarillo, marfil y granate con un hilo que recorre la página. Invitación de boda, RSVP.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="description" content="Nos casamos y queremos celebrarlo contigo. 18 de septiembre de 2027, Burgos">
 <style>
-@font-face{font-family:Bodoni;src:url(fuentes/bodoni-moda.woff2);font-weight:400 900;font-display:swap}
-@font-face{font-family:Bodoni;src:url(fuentes/bodoni-moda-italic.woff2);font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fuentes/cormorant.woff2);font-display:swap}
+@font-face{font-family:Cormorant;src:url(fuentes/cormorant-italic.woff2);font-style:italic;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fuentes/numeros.woff2);unicode-range:U+30-39;font-display:swap}
 @font-face{font-family:Courier P;src:url(fuentes/courier-prime.woff2);font-display:swap}
-:root{color-scheme:light;--marfil:#f7f1e4;--arena:#ece4d0;--oliva:#757b54;--tinta:#33361f;--terracota:#a54c30;--dorado:#ecc873;--linea:#33361f38;--titular:Bodoni,"Bodoni MT",Didot,Georgia,serif}
+:root{color-scheme:light;--marfil:#fbf5e6;--arena:#f6e9c4;--amarillo:#eec033;--tinta:#2b2109;--granate:#7c1a14;--linea:#2b210938;--titular:Cormorant,"Cormorant Garamond",Garamond,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--marfil);color:var(--tinta);font:17px/1.7 "Courier P","Courier New",monospace;overflow-x:clip}
+body{margin:0;font-feature-settings:"lnum";background:var(--marfil);color:var(--tinta);font:17px/1.7 "Courier P","Courier New",monospace;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}ol,ul{list-style:none}
-h1,h2,h3{font-family:var(--titular);font-weight:400;font-variation-settings:"opsz" 26;text-wrap:balance}
-h2{font-size:clamp(42px,5.6vw,76px);line-height:1.04;letter-spacing:-.015em}
-h3{font-size:clamp(28px,2.9vw,38px);line-height:1.12}
+h1,h2,h3{font-family:var(--titular);font-weight:400;text-wrap:balance}
+h2{font-size:clamp(46px,6vw,84px);line-height:1;letter-spacing:-.015em}
+h3{font-size:clamp(31px,3.1vw,42px);line-height:1.12}
 a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
-:focus-visible{outline:2px solid var(--terracota);outline-offset:4px}
+:focus-visible{outline:2px solid var(--granate);outline-offset:4px}
 section{padding:clamp(88px,11vw,168px) max(6vw,22px)}
 .ancho{max-width:1120px;margin:auto}
-.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px 10px;background:var(--terracota);color:#fffaf0;border:0;font:inherit;line-height:1.3;text-decoration:none;cursor:pointer}
-.boton:hover{background:#8a3c24}
-.enlace{display:inline-block;padding:10px 0;color:var(--terracota)}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px 10px;background:var(--granate);color:#fffaf0;border:0;font:inherit;line-height:1.3;text-decoration:none;cursor:pointer}
+.boton:hover{background:#5a100c}
+.enlace{display:inline-block;padding:10px 0;color:var(--granate)}
 .dibujo{fill:none;stroke:var(--tinta);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block;overflow:visible}
-.dibujo .o{fill:#757b5455;stroke:none}.dibujo .t{fill:#a54c3045;stroke:none}.dibujo .d{fill:#ecc87380;stroke:none}
+.dibujo .o{fill:#eec03399;stroke:none}.dibujo .t{fill:#7c1a1433;stroke:none}.dibujo .d{fill:#eec03399;stroke:none}
 
 /* cabecera */
-header{position:sticky;top:0;z-index:20;height:72px;margin-bottom:-72px;padding:0 max(3vw,18px);display:flex;align-items:center;gap:30px;color:#fffaf0;transition:background .25s,color .25s}
-header.fija{background:var(--marfil);color:var(--tinta);box-shadow:0 1px var(--linea)}
-header>a:first-child{font:400 25px/1 var(--titular);text-decoration:none;margin-right:auto}
-header nav{display:flex;gap:26px;font-size:16px}
-header nav a{text-decoration:none;padding:12px 0}header nav a:hover{text-decoration:underline}
-header .boton{min-height:44px;padding:10px 18px 8px;font-size:16px}
-details{position:relative;display:none}
-summary{list-style:none;cursor:pointer;padding:10px 0;font-size:16px}summary::-webkit-details-marker{display:none}
-details nav{position:absolute;right:-60px;top:50px;flex-direction:column;gap:0;background:var(--marfil);color:var(--tinta);padding:10px 24px;width:210px;box-shadow:0 8px 28px #33361f33}
+header{position:sticky;top:0;z-index:20;height:116px;margin-bottom:-116px;padding:0 max(3vw,18px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:var(--tinta)}
+header>a:first-child{grid-column:2;grid-row:1;justify-self:center;align-self:end;font:400 30px/1.2 var(--titular);text-decoration:none;white-space:nowrap}
+header>nav{grid-column:2;grid-row:2;align-self:start;display:flex;gap:34px;font-size:16px}
+header nav a{text-decoration:none;padding:10px 0}header nav a:hover{text-decoration:underline}
+header .boton{grid-column:3;grid-row:1/3;justify-self:end;min-height:44px;padding:10px 18px 8px;font-size:16px}
+header.fija{height:72px;margin-bottom:-72px;background:var(--marfil);box-shadow:0 1px var(--linea)}
+header.fija>a:first-child{grid-column:1;justify-self:start;align-self:center}header.fija>nav{grid-row:1;align-self:center}header.fija .boton{grid-row:1}
+details{position:relative;display:none;grid-column:1;grid-row:1;justify-self:start}
+summary{list-style:none;cursor:pointer;padding:11px 0;font-size:16px}summary::-webkit-details-marker{display:none}
+details nav{position:absolute;left:-8px;top:50px;flex-direction:column;background:var(--marfil);padding:10px 24px;width:210px;box-shadow:0 8px 28px #2b210933}
 
 /* portada + día comparten el hilo */
 #inicio{background:var(--marfil);position:relative;isolation:isolate;overflow:clip}
 #hilo{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-#portada{background:var(--oliva);color:#fffaf0;padding:0;height:100svh;min-height:600px;max-height:1050px;position:relative;overflow:clip}
-#portada img{position:absolute;z-index:2;right:3vw;top:9%;width:auto;height:min(135%,90vw);max-width:none}
-#portada div{position:absolute;z-index:3;left:max(6vw,22px);bottom:clamp(44px,9vh,96px)}
-h1{font-size:clamp(76px,12.2vw,212px);line-height:.86;letter-spacing:-.035em;font-variation-settings:"opsz" 52}
-h1 i{font-size:.8em;letter-spacing:0}
-#portada .fecha{font:400 clamp(24px,2.3vw,34px)/1.3 var(--titular);margin-top:1.3em}
-#portada .frase{font-size:19px;margin:.5em 0 1.6em;max-width:40vw;text-wrap:balance}
+#portada{background:var(--amarillo);color:#fffaf0;padding:0;height:100svh;min-height:600px;max-height:1100px;position:relative;overflow:clip}
+#portada img{position:absolute;left:0;top:0;width:100%;height:122%;max-width:none;object-fit:cover;object-position:50% 0}
+#portada .delante{z-index:2;-webkit-mask-image:linear-gradient(#000 38%,#0000 40%);mask-image:linear-gradient(#000 38%,#0000 40%)}
+#portada::after{content:"";position:absolute;inset:43% 0 0;z-index:1;background:linear-gradient(#3a230000,#3a230085 30%,#3a2300b8 70%,#3a2300cc)}
+#portada div{position:absolute;z-index:3;left:22px;right:22px;bottom:clamp(20px,9svh - 26px,72px);text-align:center}
+h1{font-size:clamp(68px,min(10.6vw,16.4svh),176px);line-height:.9;letter-spacing:-.03em}
+h1 br{display:none}
+#portada .fecha{font:400 clamp(25px,2.4vw,36px)/1.3 var(--titular);margin-top:min(.75em,1.8svh)}
+#portada .frase{font-size:18px;margin:.2em 0 min(1.5em,2.6svh);text-wrap:balance}
+#portada .boton{background:var(--amarillo);color:var(--tinta)}#portada .boton:hover{background:#ffd75a}
 
 #dia{position:relative}
 #dia h2{position:relative;z-index:2;margin-bottom:clamp(56px,7vw,110px)}
 .parada{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:center}
 .parada+.parada{margin-top:clamp(72px,9vw,140px)}
-.nudo{position:relative;z-index:2;grid-column:2;grid-row:1;justify-self:center;width:15px;height:15px;border-radius:50%;background:var(--terracota);box-shadow:0 0 0 7px var(--marfil)}
+.nudo{position:relative;z-index:2;grid-column:2;grid-row:1;justify-self:center;width:15px;height:15px;border-radius:50%;background:var(--granate);box-shadow:0 0 0 7px var(--marfil)}
 .ilus{grid-row:1;grid-column:1}.texto{grid-row:1;grid-column:3;position:relative;z-index:2}
 .nudo img{position:absolute;width:84px;max-width:none;left:50%;top:50%;transform:translate(-50%,-32%)}
 .parada:nth-child(even) .ilus{grid-column:3}.parada:nth-child(even) .texto{grid-column:1;text-align:right}
 .ilus img{width:100%;mix-blend-mode:multiply}
 .ilus .dibujo{width:min(280px,80%);height:auto}
-.hora{font:400 clamp(46px,5vw,70px)/1 var(--titular);font-variation-settings:"opsz" 26;color:var(--terracota);margin-bottom:.22em}
+.hora{font:400 clamp(46px,5vw,70px)/1 var(--titular);color:var(--granate);margin-bottom:.22em}
 .texto p:not(.hora){margin-top:12px}
 
 #fotos{padding:0 0 clamp(88px,11vw,168px)}
-.tira{display:flex;gap:16px;overflow-x:auto;padding:0 max(6vw,22px);scroll-snap-type:x proximity;scroll-padding:0 max(6vw,22px);scrollbar-width:thin;scrollbar-color:var(--oliva) transparent;padding-bottom:18px}
+.tira{display:flex;gap:16px;overflow-x:auto;padding:0 max(6vw,22px);scroll-snap-type:x proximity;scroll-padding:0 max(6vw,22px);scrollbar-width:thin;scrollbar-color:var(--amarillo) transparent;padding-bottom:18px}
 .tira img{flex:none;width:clamp(230px,25vw,350px);aspect-ratio:3/4;object-fit:cover;scroll-snap-align:start;filter:saturate(.78) sepia(.12)}
 
 #vispera{background:var(--arena)}
@@ -75,27 +80,27 @@ dl.cita{display:grid;grid-template-columns:auto 1fr;gap:0 26px;margin-top:28px}
 .cita dd{font:400 23px/1.3 var(--titular);padding-top:10px}
 
 .codigo{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;margin:40px 0 36px;padding:26px 0;border-block:1px solid var(--linea)}
-.codigo b{display:block;font:400 clamp(25px,3.2vw,38px)/1.3 "Courier P",monospace;color:var(--terracota);overflow-wrap:anywhere}
+.codigo b{display:block;font:400 clamp(25px,3.2vw,38px)/1.3 "Courier P",monospace;color:var(--granate);overflow-wrap:anywhere}
 .hoteles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .hotel{background:#fffcf4;padding:28px 22px 20px;display:flex;flex-direction:column;font-size:16px;line-height:1.55}
 .hotel h3{font-size:27px;margin:4px 0 16px}
 .hotel p+p{margin-top:10px}
 .hotel .pie{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:0 20px}
 
-#cuestionario{background:var(--oliva);color:#fffaf0}
+#cuestionario{background:var(--amarillo);color:var(--tinta)}
 #cuestionario .dos{align-items:start;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
 #cuestionario h2+p{margin-top:22px;font-size:19px}
 form{background:var(--marfil);color:var(--tinta);padding:clamp(26px,4vw,56px);display:grid;gap:34px}
 fieldset{border:0;padding:0;margin:0}
 legend,.et{display:block;padding:0;font:400 23px/1.3 var(--titular);margin-bottom:12px}
-input[type=text],textarea{width:100%;font:inherit;color:inherit;background:#fffcf4;border:1px solid var(--oliva);border-radius:0;padding:14px 14px 11px}
+input[type=text],textarea{width:100%;font:inherit;color:inherit;background:#fffcf4;border:1px solid var(--tinta);border-radius:0;padding:14px 14px 11px}
 textarea{min-height:110px;resize:vertical}
 .ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ops label{position:relative}
 .ops input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
-.ops span{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;min-height:52px;border:1px solid var(--oliva);padding:11px 10px 8px;background:#fffcf4;line-height:1.3}
-.ops input:checked+span{background:var(--oliva);color:#fffaf0}
-.ops input:focus-visible+span{outline:2px solid var(--terracota);outline-offset:3px}
+.ops span{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;min-height:52px;border:1px solid var(--tinta);padding:11px 10px 8px;background:#fffcf4;line-height:1.3}
+.ops input:checked+span{background:var(--tinta);color:#fffaf0}
+.ops input:focus-visible+span{outline:2px solid var(--granate);outline-offset:3px}
 form .boton{width:100%;min-height:56px;font-size:18px}
 #estado:empty{display:none}
 [hidden]{display:none!important}
@@ -107,20 +112,19 @@ form .boton{width:100%;min-height:56px;font-size:18px}
 #regalo .dibujo{width:120px;margin:0 auto 26px}
 #regalo p{margin-top:18px}
 .rama{position:absolute;width:clamp(96px,14vw,190px);left:5vw;bottom:-22px;transform:rotate(14deg)}
-footer{background:var(--oliva);color:#fffaf0;text-align:center;padding:64px 22px 48px}
+footer{background:var(--tinta);color:#fffaf0;text-align:center;padding:64px 22px 48px}
 footer b{font:400 clamp(38px,5vw,60px)/1.1 var(--titular);display:block;margin-bottom:10px}
 
-@media(max-width:1020px){header nav{display:none}details{display:block}details[open] nav{display:flex}.hoteles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1020px){header,header.fija{height:72px;margin-bottom:-72px}header>nav{display:none}header>a:first-child,header.fija>a:first-child{grid-column:2;justify-self:center;align-self:center}header .boton{grid-row:1}details{display:block}details[open] nav{display:flex}.hoteles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px),(max-aspect-ratio:1/1){
  #portada{max-height:1000px}
- #portada img{right:auto;left:50%;transform:translateX(-50%);top:66px;height:auto;width:min(112vw,60svh)}
- #portada::after{content:"";position:absolute;inset:32% 0 0;z-index:2;background:linear-gradient(#757b5400,#666c47 52%,#5e6440)}
- #portada div{left:22px;right:22px;bottom:34px}
- h1{font-size:clamp(66px,21.5vw,130px)}
- #portada .fecha{margin-top:.75em}#portada .frase{max-width:none;font-size:17px;line-height:1.45;text-wrap:balance;margin:.4em 0 1.2em}
+ #portada img{height:min(206vw,96%)}
+ #portada::after{inset:40% 0 0;background:linear-gradient(#2b1a0000,#2b1a0099 30%,#2b1a00f2 78%,#2b1a00)}
+ h1{font-size:clamp(74px,23vw,150px);line-height:.84}h1 br{display:inline}
+ #portada .fecha{margin-top:.7em}#portada .frase{font-size:17px;line-height:1.45;margin:.3em 0 1.2em}
 }
 @media(max-width:760px){
- header{gap:18px}header .boton{padding-inline:14px}
+ header .boton{padding-inline:13px}
  #dia{padding-inline:22px}#dia h2{margin-bottom:104px}
  .nudo img{width:58px}
  .parada{grid-template-columns:34px minmax(0,1fr);gap:22px 14px;align-items:start}
@@ -144,10 +148,11 @@ footer b{font:400 clamp(38px,5vw,60px)/1.1 var(--titular);display:block;margin-b
 
 <main>
 <div id="inicio">
-<svg id="hilo" aria-hidden="true"><defs><linearGradient id="tono" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ecc873"/><stop offset="1" stop-color="#a54c30"/></linearGradient></defs><path id="trazo" pathLength="1" stroke="url(#tono)"/></svg>
 
-<section id="portada"><img src="img/pareja.webp" alt="Soraya y Carlos, cogidos y sonriendo" width="1148" height="2000">
-<div><h1>Soraya<br><i>&amp;</i> Carlos</h1><p class="fecha">18 de septiembre de 2027</p><p class="frase">Nos casamos y queremos celebrarlo contigo</p><a class="boton" href="#cuestionario">Confirma tu asistencia</a></div></section>
+<section id="portada"><img src="img/portada.jpg" alt="Soraya y Carlos, cogidos y sonriendo" width="2560" height="1600"><img class="delante" src="img/pareja.webp" alt="" width="2560" height="1600">
+<div><h1>Soraya &amp; <br><i>Carlos</i></h1><p class="fecha">18 de septiembre de 2027</p><p class="frase">Nos casamos y queremos celebrarlo contigo</p><a class="boton" href="#cuestionario">Confirma tu asistencia</a></div></section>
+
+<svg id="hilo" aria-hidden="true"><defs><linearGradient id="tono" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#7c1a14"/><stop offset=".5" stop-color="#7c1a14"/><stop offset=".68" stop-color="#eec033"/><stop offset=".995" stop-color="#eec033"/><stop offset="1" stop-color="#7c1a14"/></linearGradient></defs><path id="trazo" pathLength="1" stroke="url(#tono)"/></svg>
 
 <section id="dia"><div class="ancho"><h2>El día</h2><ol>
  <li class="parada"><span class="nudo"></span><div class="ilus"><img src="img/catedral.jpg" alt="La catedral de Burgos dibujada a lápiz" width="1600" height="1066"></div>
@@ -217,13 +222,15 @@ const dibujar=()=>{
   const b=ini.getBoundingClientRect(), w=b.width, h=$('portada').offsetHeight, movil=w<=760, alta=movil||innerWidth<=innerHeight;
   const p=[...document.querySelectorAll('.nudo')].map(n=>{const r=n.getBoundingClientRect();return[r.left-b.left+r.width/2,r.top-b.top+r.height/2]});
   const X=k=>(k*w).toFixed(1), Y=k=>(k*h).toFixed(1), [x0,y0]=p[0];
+  // Entra por la izquierda, pasa por detrás de los dos y baja por la derecha hasta la primera parada.
+  const fin=movil?`L${X(.94)} ${h+70}C${X(.94)} ${(y0-50).toFixed(1)} ${x0} ${(y0-110).toFixed(1)} ${x0} ${y0}`:`C${X(.9)} ${(h+130).toFixed(1)} ${x0} ${(h+20).toFixed(1)} ${x0} ${y0}`;
   let d=alta
-    ?`M-8 ${Y(.2)}C${X(.2)} ${Y(.1)} ${X(.3)} ${Y(.34)} ${X(.5)} ${Y(.3)}S${X(.9)} ${Y(.12)} ${X(.93)} ${Y(.2)}S${X(.78)} ${Y(.3)} ${X(.84)} ${Y(.2)}S${X(1.02)} ${Y(.5)} ${X(.95)} ${Y(.72)}S${X(.9)} ${Y(1)} ${X(.9)} ${Y(1)+' '}L${X(.9)} ${h+70}C${X(.9)} ${(y0-50).toFixed(1)} ${x0} ${(y0-110).toFixed(1)} ${x0} ${y0}`
-    :`M-8 ${Y(.3)}C${X(.12)} ${Y(.08)} ${X(.3)} ${Y(.12)} ${X(.42)} ${Y(.26)}S${X(.7)} ${Y(.5)} ${X(.8)} ${Y(.4)}S${X(.985)} ${Y(.2)} ${X(.97)} ${Y(.34)}S${X(.9)} ${Y(.44)} ${X(.93)} ${Y(.3)}S${X(1)} ${Y(.62)} ${X(.86)} ${Y(.74)}S${X(.52)} ${Y(.72)} ${X(.52)} ${Y(.86)}S${X(.585)} ${Y(.93)} ${X(.56)} ${Y(.84)}S${X(.5)} ${Y(.94)} ${X(.5)} ${Y(1.06)}S${x0} ${(y0-120).toFixed(1)} ${x0} ${y0}`;
+    ?`M-8 ${Y(.3)}C${X(.1)} ${Y(.16)} ${X(.25)} ${Y(.3)} ${X(.5)} ${Y(.31)}S${X(.86)} ${Y(.1)} ${X(.93)} ${Y(.18)}S${X(.78)} ${Y(.28)} ${X(.84)} ${Y(.18)}S${X(.97)} ${Y(.4)} ${X(.955)} ${Y(.6)}S${X(.94)} ${Y(.9)} ${X(.94)} ${Y(1)}${fin}`
+    :`M-8 ${Y(.52)}C${X(.1)} ${Y(.2)} ${X(.2)} ${Y(.26)} ${X(.24)} ${Y(.38)}S${X(.17)} ${Y(.52)} ${X(.18)} ${Y(.38)}S${X(.36)} ${Y(.33)} ${X(.5)} ${Y(.36)}S${X(.76)} ${Y(.4)} ${X(.83)} ${Y(.28)}S${X(.98)} ${Y(.34)} ${X(.95)} ${Y(.62)}S${X(.9)} ${Y(.86)} ${X(.9)} ${Y(1)}${fin}`;
   const o=movil?9:34;
   p.slice(1).forEach(([x,y],i)=>{const[a,c]=p[i],m=(y-c)/2,s=i%2?-1:1;d+=`C${a+s*o} ${c+m*.5} ${a+s*o} ${c+m*.7} ${a} ${c+m}S${x-s*o} ${y-m*.4} ${x} ${y}`});
   $('hilo').setAttribute('viewBox',`0 0 ${w} ${b.height}`);trazo.setAttribute('d',d);
-  $('tono').setAttribute('y1',h-6);$('tono').setAttribute('y2',h+6);
+  $('tono').setAttribute('y2',h);
   alBajar();
 };
 const alBajar=()=>{
