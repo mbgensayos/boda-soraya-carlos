@@ -134,6 +134,7 @@ textarea{height:54px;resize:vertical;margin-top:14px;display:block}
 .ops label:hover span,.ops input:checked+span{color:var(--granate)}
 .ops input:focus-visible+span{outline:1.6px solid var(--tinta);outline-offset:-3px}
 .ops.menor,.ops.tallas{gap:2px 4px}.ops.menor span{font-size:24px;padding:11px 22px}.ops.tallas span{font-size:25px;padding:12px 20px}
+.mas{margin-top:20px}.y{display:block;font:400 clamp(29px,2.8vw,36px)/1.2 Mano,cursive;color:var(--granate);margin-bottom:6px}
 .falta{color:var(--granate);margin-top:14px;clear:both}.falta:empty{display:none}
 form>.boton{display:flex;margin:0 0 0 74px;min-height:56px;padding-inline:34px;font-size:18px;position:relative}
 form>.boton::before{content:"";position:absolute;right:100%;top:50%;width:53px;height:2.4px;background:#2b210930;transition:.6s .6s}form.lista>.boton::before{background:var(--granate)}
@@ -244,8 +245,9 @@ footer b{font:400 clamp(38px,5vw,60px)/1.1 var(--titular);display:block;margin-b
 <section id="cuestionario"><div class="ancho"><h2>Confirma tu asistencia</h2>
  <form id="form" name="cuestionario" novalidate>
   <p hidden><label>No rellenar <input name="web" id="web" tabindex="-1" autocomplete="off"></label></p>
-  <div class="paso"><label class="pregunta" for="nombre">Nombre y apellidos</label><p class="nota" id="nota">Rellenad un cuestionario por cada invitado, por favor.</p><input type="text" id="nombre" name="nombre" aria-describedby="nota" autocomplete="name" required maxlength="120"><p class="falta" role="alert"></p></div>
+  <div class="paso"><label class="pregunta" for="nombre">Nombre y apellidos</label><p class="nota" id="nota">Si vienes con acompañante, responde aquí por los dos.</p><input type="text" id="nombre" name="nombre" aria-describedby="nota" autocomplete="name" required maxlength="120"><p class="falta" role="alert"></p></div>
   <fieldset class="paso"><legend class="pregunta">¿Vendrás a la boda?</legend><div class="ops"><label><input type="radio" name="asistencia" value="Sí" required><span><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M8 5L18 3L20 13Q19 20 14 20Q9 19 8 12ZM14 20L16 32M11 33L21 31M36 5L26 3L24 13Q25 20 30 20Q35 19 36 12ZM30 20L28 32M23 31L33 33"/></svg>Sí</span></label><label><input type="radio" name="asistencia" value="No"><span><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M5 7H39V31H5ZM5 7L22 21L39 7"/><path d="M22 30C14 25 17 20 22 24C27 20 30 25 22 30Z"/></svg>No</span></label></div><p class="falta" role="alert"></p></fieldset>
+  <fieldset class="paso viene"><legend class="pregunta">¿Vienes con acompañante?</legend><div class="ops"><label><input type="radio" name="acomp" value="Sí" required><span><svg viewBox="0 0 44 36" aria-hidden="true"><circle cx="14" cy="11" r="5.500"/><path d="M3 33Q3 20 14 20T25 33"/><circle cx="31" cy="11" r="5.500"/><path d="M27 21.500Q42 18 42 33"/></svg>Sí</span></label><label><input type="radio" name="acomp" value="No"><span><svg viewBox="0 0 44 36" aria-hidden="true"><circle cx="22" cy="10" r="6"/><path d="M10 33Q10 20 22 20T34 33"/></svg>No</span></label></div><div class="mas" hidden><label class="y" for="nombre2">¿Cómo se llama?</label><input type="text" id="nombre2" name="nombre2" placeholder="Nombre y apellidos" autocomplete="off" required maxlength="80"></div><p class="falta" role="alert"></p></fieldset>
   <fieldset class="paso viene"><legend class="pregunta">¿Vendrás a la preboda?</legend><div class="ops"><label><input type="radio" name="preboda" value="Sí" required><span><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M3 21L41 15"/><ellipse cx="12" cy="20" rx="6" ry="5"/><path d="M18 19Q21 11 25 17T32 16Q30 25 25 22T18 19Z"/></svg>Sí</span></label><label><input type="radio" name="preboda" value="No"><span><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M27 5A14 14 0 1 0 36 25A13 13 0 0 1 27 5Z"/></svg>No</span></label></div><p class="falta" role="alert"></p></fieldset>
   <fieldset class="paso viene"><legend class="pregunta">¿Vas a utilizar el autobús?</legend><div class="ops"><label><input type="radio" name="autobus" value="Solo ida" required><span><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M4 9H26Q31 9 32 17V25H4ZM4 17H32M12 9V17M20 9V17"/><circle cx="11" cy="26" r="3"/><circle cx="25" cy="26" r="3"/><path d="M36 17H43M40 13.500L43 17L40 20.500"/></svg>Solo ida</span></label><label><input type="radio" name="autobus" value="Solo vuelta"><span><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M40 9H18Q13 9 12 17V25H40ZM40 17H12M32 9V17M24 9V17"/><circle cx="33" cy="26" r="3"/><circle cx="19" cy="26" r="3"/><path d="M8 17H1M4 13.500L1 17L4 20.500"/></svg>Solo vuelta</span></label><label><input type="radio" name="autobus" value="Ida y vuelta"><span><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M9 7H31Q35 7 35 14V22H9ZM9 14H35M18 7V14M26 7V14"/><circle cx="15" cy="23" r="3"/><circle cx="29" cy="23" r="3"/><path d="M5 32H39M8 29L5 32L8 35M36 29L39 32L36 35"/></svg>Ida y vuelta</span></label><label><input type="radio" name="autobus" value="No"><span><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M4 25V18L11 16L16 9H28L34 16L40 18V25ZM11 16H34M22 9V16"/><circle cx="12" cy="26" r="3.500"/><circle cx="32" cy="26" r="3.500"/></svg>No lo necesito</span></label></div><p class="falta" role="alert"></p></fieldset>
   <fieldset class="paso viene"><legend class="pregunta">¿Qué talla de zapato usas?</legend><p class="nota">Solo si eres una de mis queridas invitadas.</p><div class="ops tallas"><label><input type="radio" name="talla" value="35"><span>35</span></label><label><input type="radio" name="talla" value="36"><span>36</span></label><label><input type="radio" name="talla" value="37"><span>37</span></label><label><input type="radio" name="talla" value="38"><span>38</span></label><label><input type="radio" name="talla" value="39"><span>39</span></label><label><input type="radio" name="talla" value="40"><span>40</span></label><label><input type="radio" name="talla" value="41"><span>41</span></label><label><input type="radio" name="talla" value="42"><span>42</span></label></div><p class="falta" role="alert"></p></fieldset>
@@ -317,41 +319,58 @@ addEventListener('scroll',alBajar,{passive:true});dibujar();
 $('menu').addEventListener('click',e=>{if(e.target.closest('a'))$('menu').open=false});
 
 // Cuestionario por secciones: si alguien no viene a la boda, solo quedan las dos primeras.
+// Cada pregunta se repite para el acompañante, con los mismos nombres acabados en 2.
+form.querySelectorAll('.viene .ops').forEach(o=>{
+  const p=o.closest('.paso');if(p.querySelector('.mas'))return;
+  const d=document.createElement('div'), t=p.querySelector('textarea');d.className='mas';d.hidden=true;d.setAttribute('role','group');d.setAttribute('aria-label','¿Y tu acompañante?');
+  d.innerHTML='<p class="y">¿Y tu acompañante?</p>';d.append(o.cloneNode(true));if(t){d.append(t.cloneNode());d.lastChild.id='otra2'}
+  d.querySelectorAll('[name]').forEach(c=>c.name+='2');p.insertBefore(d,p.querySelector('.falta'));
+});
 document.querySelectorAll('.ops span').forEach(e=>e.insertAdjacentHTML('afterend','<svg class="lazo" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M34 14C90 -4 196 4 194 40C192 78 100 80 50 74C2 68 -6 30 28 14C60 0 120 2 158 10"/></svg>'));
 const PASOS=[...form.querySelectorAll('.paso')], val=n=>form.elements[n].value;
 const vivos=()=>PASOS.filter(e=>!e.hidden);
-const falta=e=>[...e.querySelectorAll('[required]')].some(c=>c.type==='radio'?!val(c.name):!c.value.trim());
+const vacio=e=>[...e.querySelectorAll('[required]')].find(c=>!c.closest('[hidden]')&&(c.type==='radio'?!val(c.name):!c.value.trim())), falta=e=>!!vacio(e);
 const avance=()=>{
   const no=val('asistencia')==='No';PASOS.forEach(e=>{if(e.classList.contains('viene'))e.hidden=no});
+  form.querySelectorAll('.mas').forEach(e=>e.hidden=no||val('acomp')!=='Sí');
   const v=vivos(), lista=!v.some(falta);
   // El hilo se tiñe hasta donde se ha contestado; las opcionales cuentan si tienen algo o si ya está lo demás.
   v.forEach((e,i)=>{e.querySelector('.pregunta').dataset.n=i+1;
-    e.classList.toggle('hecha',e.querySelector('[required]')?!falta(e):lista||!!e.querySelector(':checked')||(e.contains($('otra'))&&!!$('otra').value.trim()))});
+    e.classList.toggle('hecha',e.querySelector('[required]')?!falta(e):lista||!!e.querySelector(':checked')||[...e.querySelectorAll('textarea')].some(t=>t.value.trim()))});
   form.classList.toggle('lista',lista);
 };
 form.addEventListener('input',e=>{estado.textContent='';const p=e.target.closest('.paso');if(p&&!falta(p))p.querySelector('.falta').textContent='';avance()});
 // La talla es opcional: al pulsar otra vez la elegida, se quita.
-let talla='';form.querySelectorAll('[name=talla]').forEach(c=>c.onclick=()=>{if(talla===c.value){c.checked=false;talla=''}else talla=c.value;avance()});
-const dieta=()=>[...form.querySelectorAll('.dieta:checked')].map(e=>e.value).concat($('otra').value.trim()||[]).join(', ');
+const tallas={};form.querySelectorAll('[name^=talla]').forEach(c=>c.onclick=()=>{const n=c.name;if(tallas[n]===c.value){c.checked=false;tallas[n]=''}else tallas[n]=c.value;avance()});
+const dieta=k=>{const t=$('otra'+k);return[...t.parentNode.querySelectorAll('.dieta:checked')].filter(e=>k||!e.closest('.mas')).map(e=>e.value).concat(t.value.trim()||[]).join(', ')};
+const enviadas=new Set();
 form.addEventListener('submit',async ev=>{
   ev.preventDefault();
   let primero;
-  for(const e of vivos()){const m=falta(e);e.querySelector('.falta').textContent=m?(e===PASOS[0]?'Escribe tu nombre.':'Elige una opción.'):'';if(m)primero??=e}
-  if(primero){primero.scrollIntoView({block:'start'});primero.querySelector('input').focus({preventScroll:true});return}
+  for(const e of vivos()){const m=vacio(e);e.querySelector('.falta').textContent=!m?'':e===PASOS[0]?'Escribe tu nombre.':m.name==='nombre2'?'Escribe el nombre de tu acompañante.':m.closest('.mas')?'Falta la respuesta de tu acompañante.':'Elige una opción.';if(m)primero??=m}
+  if(primero){primero.closest('.mas,.paso').scrollIntoView({block:'center'});primero.focus({preventScroll:true});return}
   if(!ENVIO){estado.textContent='El cuestionario todavía no está conectado y tu respuesta no se ha enviado.';return}
-  const no=val('asistencia')==='No', datos=new URLSearchParams({web:$('web').value,nombre:val('nombre').trim(),asistencia:val('asistencia')});
-  if(!no){
-    const d={preboda:val('preboda'),plato:val('plato'),talla:val('talla'),dieta:dieta()};
-    datos.set('autobus',val('autobus'));for(const k in d)datos.set(k,d[k]);
+  const no=val('asistencia')==='No', yo=val('nombre').trim();
+  // Un envío, y una fila en la hoja, por invitado: k es '' para quien rellena y '2' para su acompañante.
+  const ficha=k=>{
+    const q=new URLSearchParams({web:$('web').value,nombre:k?`${val('nombre2').trim()} (con ${yo})`:yo,asistencia:val('asistencia'),v:'2'});
+    if(no)return q;
+    const d={preboda:val('preboda'+k),plato:val('plato'+k),talla:val('talla'+k),dieta:dieta(k)};
+    q.set('autobus',val('autobus'+k));for(const n in d)q.set(n,d[n]);
     // La primera versión del script de Google solo conoce «alergias»: ahí va todo junto para que no se pierda nada.
-    datos.set('alergias',`Preboda: ${d.preboda} | Plato: ${d.plato} | Talla: ${d.talla||'-'} | Alergias: ${d.dieta||'ninguna'}`);
-  }
-  datos.set('v','2');
+    q.set('alergias',`Preboda: ${d.preboda} | Plato: ${d.plato} | Talla: ${d.talla||'-'} | Alergias: ${d.dieta||'ninguna'}`);
+    return q;
+  };
+  const fichas=[ficha('')];if(!no&&val('acomp')==='Sí')fichas.push(ficha('2'));
   form.inert=true;estado.textContent='Enviando…';
   try{
-    const r=await fetch(ENVIO,{method:'POST',body:datos});
-    if(!(await r.json()).ok)throw 0;
-    form.reset();talla='';estado.textContent='';avance();form.hidden=true;$('gracias').hidden=false;$('fecha').hidden=no;
+    for(const q of fichas){
+      const t=q.toString();if(enviadas.has(t))continue; // si falló a medias, no se repite lo ya guardado
+      if(!(await(await fetch(ENVIO,{method:'POST',body:q})).json()).ok)throw 0;
+      enviadas.add(t);
+    }
+    enviadas.clear();
+    form.reset();tallas.talla=tallas.talla2='';estado.textContent='';avance();form.hidden=true;$('gracias').hidden=false;$('fecha').hidden=no;
     $('adios').textContent=no?'Recibido. ¡Te echaremos de menos!':'¡Recibido! Nos vemos el 18 de septiembre.';
     $('cuestionario').scrollIntoView();$('adios').focus({preventScroll:true});
   }catch{estado.textContent='No se ha podido enviar. Inténtalo de nuevo en un momento.'}
