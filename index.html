@@ -85,6 +85,7 @@ dl.cita{display:grid;grid-template-columns:auto 1fr;gap:0 26px;margin-top:28px}
 .cita dd{font:400 23px/1.3 var(--titular);padding-top:10px}
 
 .aloja{display:grid;grid-template-columns:1fr 1fr;gap:30px clamp(32px,7vw,100px);align-items:end}
+.ayuda{font:400 clamp(27px,2.7vw,36px)/1.2 var(--titular);text-wrap:balance;margin-bottom:14px}
 .codigo b{display:block;font:400 clamp(24px,2.7vw,36px)/1.4 "Courier P",monospace;color:var(--granate);overflow-wrap:anywhere}
 .codigo button{font:inherit;background:none;border:0;padding:10px 0;color:var(--granate);text-decoration:underline;text-underline-offset:5px;cursor:pointer}
 .hoteles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;margin-top:64px}
@@ -117,6 +118,7 @@ input[type=text],textarea{width:100%;max-width:560px;font:400 28px/1.4 var(--tit
 input[type=text]:focus,textarea:focus{outline:0;border-color:var(--granate);box-shadow:0 2px var(--granate)}
 textarea{height:62px;resize:vertical}
 ::placeholder{color:#6a5518;opacity:1}
+.nota{margin:-14px 0 26px;font-size:18px;text-wrap:balance}
 .ops{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px}
 .ops label{position:relative;cursor:pointer}
 .ops input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
@@ -215,14 +217,14 @@ footer b{font:400 clamp(38px,5vw,60px)/1.1 var(--titular);display:block;margin-b
  <dl class="cita"><dt>Día</dt><dd>Viernes, 17 de septiembre</dd><dt>Hora</dt><dd>19:30</dd><dt>Lugar</dt><dd>“El Victoria” (Vermutería Victoria), Plaza Rey San Fernando, 4</dd></dl><a class="enlace" href="https://www.google.com/maps/search/?api=1&query=Vermuter%C3%ADa+Victoria+Plaza+Rey+San+Fernando+4+Burgos" target="_blank" rel="noopener">Abrir en el mapa</a></div></div></section>
 
 <section id="alojamiento"><div class="ancho"><div class="aloja"><h2>Alojamiento</h2>
- <div class="codigo"><p>Código de descuento del Grupo Rice, válido en los cuatro alojamientos. Escribidlo en “CÓDIGO PROMO” al reservar en su web.</p><b id="codigo">BODASORAYAYCARLOS</b><button type="button" id="copiar">Copiar código</button></div></div>
+ <div class="codigo"><p class="ayuda">Os ayudamos a elegir y os dejamos un código de descuento.</p><p>Sirve para los cuatro alojamientos, todos del Grupo Rice. Escribidlo en “CÓDIGO PROMO” al reservar en su web.</p><b id="codigo">BODASORAYAYCARLOS</b><button type="button" id="copiar">Copiar código</button></div></div>
  <div class="hoteles" id="hoteles"></div></div></section>
 
 <section id="cuestionario"><div class="ancho"><h2>Confirma tu asistencia</h2>
  <div class="avance" id="avance" aria-hidden="true"></div>
  <form id="form" name="cuestionario" novalidate>
   <p hidden><label>No rellenar <input name="web" id="web" tabindex="-1" autocomplete="off"></label></p><input type="hidden" name="alergias" id="alergias">
-  <div class="paso"><label class="pregunta" for="nombre">¿Quién eres?</label><input type="text" id="nombre" name="nombre" placeholder="Nombre y apellidos" autocomplete="name" required maxlength="120"></div>
+  <div class="paso"><label class="pregunta" for="nombre">Nombre y apellidos</label><p class="nota" id="nota">Rellenad un cuestionario por cada invitado, por favor.</p><input type="text" id="nombre" name="nombre" aria-describedby="nota" autocomplete="name" required maxlength="120"></div>
   <fieldset class="paso" hidden><legend class="pregunta" tabindex="-1" id="p-boda">¿Vendrás a la boda?</legend><div class="ops"><label><input type="radio" id="as-si" name="asistencia" value="Sí" required><span>Sí, allí estaré</span></label><label><input type="radio" id="as-no" name="asistencia" value="No"><span>No podré ir</span></label></div></fieldset>
   <fieldset class="paso" hidden><legend class="pregunta" tabindex="-1">¿Vas a utilizar el autobús?</legend><div class="ops"><label><input type="radio" id="b-ida" name="autobus" value="Solo ida" required><span>Solo a la ida</span></label><label><input type="radio" id="b-vuelta" name="autobus" value="Solo vuelta"><span>Solo a la vuelta</span></label><label><input type="radio" id="b-ambos" name="autobus" value="Ida y vuelta"><span>Ida y vuelta</span></label><label><input type="radio" id="b-no" name="autobus" value="No"><span>No lo necesito</span></label></div></fieldset>
   <fieldset class="paso" hidden><legend class="pregunta" tabindex="-1">¿Tienes alguna intolerancia, alergia, etc. que debamos saber?</legend><div class="ops menor"><label><input type="checkbox" class="dieta" value="Gluten"><span>Gluten</span></label><label><input type="checkbox" class="dieta" value="Lactosa"><span>Lactosa</span></label><label><input type="checkbox" class="dieta" value="Frutos secos"><span>Frutos secos</span></label><label><input type="checkbox" class="dieta" value="Marisco"><span>Marisco</span></label><label><input type="checkbox" class="dieta" value="Vegetariano"><span>Vegetariano</span></label></div><textarea id="otra" aria-label="Otra intolerancia o alergia" placeholder="Otra cosa…" maxlength="850"></textarea></fieldset>
