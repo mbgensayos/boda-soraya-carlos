@@ -68,9 +68,14 @@ h1 br{display:none}
 .hora{font:400 clamp(46px,5vw,70px)/1 var(--titular);color:var(--granate);margin-bottom:.22em}
 .texto p:not(.hora){margin-top:12px}
 
-#fotos{padding:0 0 clamp(88px,11vw,168px)}
-.tira{display:flex;gap:16px;overflow-x:auto;padding:0 max(6vw,22px);scroll-snap-type:x proximity;scroll-padding:0 max(6vw,22px);scrollbar-width:thin;scrollbar-color:var(--amarillo) transparent;padding-bottom:18px}
-.tira img{flex:none;width:clamp(230px,25vw,350px);aspect-ratio:3/4;object-fit:cover;scroll-snap-align:start;filter:saturate(.78) sepia(.12)}
+#fotos{padding-top:0}
+.collage{display:grid;grid-template-columns:1.38fr 1fr .86fr;gap:clamp(24px,5vw,72px);align-items:start}
+.collage>div{display:grid;gap:clamp(24px,5vw,72px);position:relative;z-index:2}
+.collage>div:nth-child(1){margin-top:110px}.collage>div:nth-child(3){margin-top:210px}
+.foto{background:#fff}
+.foto img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) sepia(.22) contrast(1.04)}
+.foto.cuadrada img{aspect-ratio:1;object-position:50% 40%}
+.foto.amarilla{background:var(--amarillo)}.foto.amarilla img{filter:grayscale(1) contrast(1.12) brightness(1.12);mix-blend-mode:multiply}
 
 #vispera{background:var(--arena)}
 .dos{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,8vw,120px);align-items:center}
@@ -132,7 +137,8 @@ footer b{font:400 clamp(38px,5vw,60px)/1.1 var(--titular);display:block;margin-b
  .parada .texto,.parada:nth-child(even) .texto{grid-column:2;grid-row:1;text-align:left}
  .parada .ilus,.parada:nth-child(even) .ilus{grid-column:2;grid-row:2}
  .ilus .dibujo{width:190px}
- .tira img{width:66vw}
+ .collage{grid-template-columns:1.15fr 1fr;gap:18px}.collage>div{gap:18px}
+ .collage>div:nth-child(1){grid-column:1/-1;margin:0 18% 0 0}.collage>div:nth-child(3){margin-top:64px}
  .dos,#cuestionario .dos,.notas{grid-template-columns:minmax(0,1fr)}
  form{margin-inline:-8px}
  #regalo{padding-bottom:150px}
@@ -162,11 +168,12 @@ footer b{font:400 clamp(38px,5vw,60px)/1.1 var(--titular);display:block;margin-b
  <li class="parada"><span class="nudo"><img src="img/flor-amarilla.webp" alt="" width="400" height="359"></span><div class="ilus"><img src="img/palacio.jpg" alt="El Palacio de Saldañuela pintado en acuarela" width="1066" height="928"></div>
   <div class="texto"><p class="hora">Y después</p><h3>Palacio de Saldañuela</h3><p>A 10 kilómetros de Burgos os esperaremos para dar comienzo a los primeros brindis.</p><a class="enlace" href="https://www.google.com/maps/search/?api=1&query=Palacio+de+Salda%C3%B1uela+Burgos" target="_blank" rel="noopener">Abrir en el mapa</a></div></li>
 </ol></div></section>
-</div>
-
-<section id="fotos" aria-label="Fotos de Soraya y Carlos"><div class="tira" tabindex="0">
- <img src="img/foto-barca.jpg" alt="Abrazados en una barca al atardecer" width="780" height="1040" loading="lazy"><img src="img/foto-anillo.jpg" alt="Sonriendo, con el anillo de pedida" width="780" height="1040" loading="lazy"><img src="img/foto-arrozal.jpg" alt="De espaldas, mirando unos arrozales" width="780" height="1040" loading="lazy"><img src="img/foto-jardin.jpg" alt="Paseando por un jardín, vestidos de fiesta" width="780" height="1040" loading="lazy"><img src="img/foto-templo.jpg" alt="Ante una puerta de piedra frente al mar" width="780" height="1040" loading="lazy">
+<section id="fotos" aria-label="Fotos de Soraya y Carlos"><div class="ancho collage">
+ <div><div class="foto amarilla"><img src="img/foto-barca.jpg" alt="Abrazados en una barca al atardecer" width="780" height="1040" loading="lazy"></div></div>
+ <div><div class="foto cuadrada"><img src="img/foto-anillo.jpg" alt="Sonriendo, con el anillo de pedida" width="780" height="1040" loading="lazy"></div><div class="foto"><img src="img/foto-arrozal.jpg" alt="De espaldas, mirando unos arrozales" width="780" height="1040" loading="lazy"></div></div>
+ <div><div class="foto"><img src="img/foto-jardin.jpg" alt="Paseando por un jardín, vestidos de fiesta" width="780" height="1040" loading="lazy"></div><div class="foto"><img src="img/foto-templo.jpg" alt="Ante una puerta de piedra frente al mar" width="780" height="1040" loading="lazy"></div></div>
 </div></section>
+</div>
 
 <section id="vispera"><div class="ancho dos">
  <div><svg class="dibujo" viewBox="0 0 210 74" role="img" aria-label="Una gilda"><ellipse class="o" cx="52" cy="38" rx="22" ry="18"/><ellipse class="o" cx="160" cy="38" rx="22" ry="18"/><path class="t" d="M80 26q14-16 26 0t28 0v22q-14 16-28 0t-26 0z"/><path d="M4 42l202-9"/><ellipse cx="50" cy="37" rx="22" ry="18"/><circle cx="66" cy="33" r="4"/><ellipse cx="158" cy="36" rx="22" ry="18"/><circle cx="174" cy="32" r="4"/><path d="M78 25q14-17 27 0t27 0M78 48q14 17 27 0t27 0M78 25v23M132 25v23M86 30l-4 12M94 26l-6 22M118 34l-6 16M126 32l-6 20M38 44l10 6M36 36l18 12"/></svg>
@@ -229,6 +236,13 @@ const dibujar=()=>{
     :`M-8 ${Y(.52)}C${X(.1)} ${Y(.2)} ${X(.2)} ${Y(.26)} ${X(.24)} ${Y(.38)}S${X(.17)} ${Y(.52)} ${X(.18)} ${Y(.38)}S${X(.36)} ${Y(.33)} ${X(.5)} ${Y(.36)}S${X(.76)} ${Y(.4)} ${X(.83)} ${Y(.28)}S${X(.98)} ${Y(.34)} ${X(.95)} ${Y(.62)}S${X(.9)} ${Y(.86)} ${X(.9)} ${Y(1)}${fin}`;
   const o=movil?9:34;
   p.slice(1).forEach(([x,y],i)=>{const[a,c]=p[i],m=(y-c)/2,s=i%2?-1:1;d+=`C${a+s*o} ${c+m*.5} ${a+s*o} ${c+m*.7} ${a} ${c+m}S${x-s*o} ${y-m*.4} ${x} ${y}`});
+  // Sigue por detrás de las fotos y sale por la derecha.
+  const f=[...document.querySelectorAll('.foto')].map(n=>{const r=n.getBoundingClientRect();return[r.left-b.left+r.width/2,r.top-b.top+r.height/2,r.height]});
+  const [xu,yu]=p.at(-1), n=v=>v.toFixed(1), [A,,C,,E]=f;
+  const yp=[...document.querySelectorAll('.parada')].at(-1).getBoundingClientRect().bottom-b.top;
+  d+=movil
+    ?`L${n(xu)} ${n(yp)}C${n(xu)} ${n(yp+75)} ${n(w*.93)} ${n(yp-10)} ${n(w*.93)} ${n(A[1])}S${n(w*.6)} ${n(C[1]-C[2]*.9)} ${n(C[0])} ${n(C[1])}S${n(w*.8)} ${n(E[1]+E[2]*.75)} ${n(w+10)} ${n(E[1]+E[2]*.56)}`
+    :`C${n(xu)} ${n(yu+240)} ${n(A[0]-A[2]*.75)} ${n(A[1]-A[2]*.75)} ${n(A[0])} ${n(A[1])}S${n(C[0]-C[2]*.55)} ${n(C[1]+C[2]*.35)} ${n(C[0])} ${n(C[1])}S${n(E[0])} ${n(E[1]+E[2]*.95)} ${n(w+10)} ${n(E[1])}`;
   $('hilo').setAttribute('viewBox',`0 0 ${w} ${b.height}`);trazo.setAttribute('d',d);
   $('tono').setAttribute('y2',h);
   alBajar();
