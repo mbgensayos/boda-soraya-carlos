@@ -178,7 +178,7 @@ footer b{font:400 28px/1.2 Abril,Georgia,serif;display:block}
 <script>
 {
 // Dirección del script de Google (termina en /exec). Mientras esté vacía, el cuestionario avisa de que no envía nada.
-const ENVIO='';
+const ENVIO='https://script.google.com/macros/s/AKfycbxEWHrXNDXM4SGtbgE3K_Wrksg7FiF_Q9Y-9zaZO0lpUGF2KCFV1zGDPnm78aO69naA/exec';
 const $=id=>document.getElementById(id), form=$('form'), estado=$('estado');
 const ajustar=()=>{const no=$('as-no').checked;for(const e of document.querySelectorAll('.viene')){e.hidden=no;e.querySelectorAll('input,textarea').forEach(c=>c.disabled=no)}};
 form.addEventListener('change',ajustar);
