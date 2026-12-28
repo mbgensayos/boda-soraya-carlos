@@ -1,190 +1,246 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Soraya y Carlos</title>
-<meta name="claude:search" content="Web de boda de Soraya y Carlos, 18 de septiembre de 2027 en Burgos. Los invitados consultan el horario, la víspera, el alojamiento y los detalles, y rellenan un cuestionario de asistencia. Aspecto de collage vintage con flores prensadas, en amarillo y granate. Invitación de boda, RSVP.">
+<meta name="claude:search" content="Web de boda de Soraya y Carlos, 18 de septiembre de 2027 en Burgos. Los invitados consultan la línea temporal del día, la víspera, los hoteles con código de descuento y los detalles, y confirman su asistencia. Diseño en marfil, verde oliva y terracota con un hilo que recorre la página. Invitación de boda, RSVP.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="18 de septiembre de 2027, Burgos">
+<meta name="description" content="Nos casamos y queremos celebrarlo contigo. 18 de septiembre de 2027, Burgos">
 <style>
-@font-face{font-family:Abril;src:url(fuentes/abril-fatface.woff2);font-display:swap}
-@font-face{font-family:Maquina;src:url(fuentes/special-elite.woff2);font-display:swap}
-@font-face{font-family:Letra;src:url(fuentes/sacramento.woff2);font-display:swap}
-:root{color-scheme:light;--amarillo:#efc331;--granate:#760000;--tinta:#3a0f12;--papel:#ecebe5;--crema:#fbeee0;--melo:#ecc6a0;--verde:#c4cfc5}
+@font-face{font-family:Bodoni;src:url(fuentes/bodoni-moda.woff2);font-weight:400 900;font-display:swap}
+@font-face{font-family:Bodoni;src:url(fuentes/bodoni-moda-italic.woff2);font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:Courier P;src:url(fuentes/courier-prime.woff2);font-display:swap}
+:root{color-scheme:light;--marfil:#f7f1e4;--arena:#ece4d0;--oliva:#757b54;--tinta:#33361f;--terracota:#a54c30;--dorado:#ecc873;--linea:#33361f38;--titular:Bodoni,"Bodoni MT",Didot,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:56px}
-body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.65 Maquina,"Courier New",monospace;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--marfil);color:var(--tinta);font:17px/1.7 "Courier P","Courier New",monospace;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
-h1,h2,h3,p,ul{margin:0}
-a{color:inherit;text-underline-offset:4px}
-:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
-.oscuro :focus-visible{outline-color:var(--crema)}
-h2{font:400 clamp(54px,8vw,92px)/1.05 Letra,cursive;text-wrap:balance}
-section{position:relative;padding:clamp(72px,9vw,128px) max(5vw,20px)}
-.ancho{max-width:1140px;margin:auto;position:relative}
-.oscuro{background:var(--granate);color:var(--crema)}
-.flor{position:absolute;pointer-events:none;max-width:none}
-.cinta{display:inline;background:var(--melo);color:var(--tinta);padding:.25em .5em .15em;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.9}
-nav{position:sticky;top:0;z-index:9;background:var(--papel);border-bottom:1px solid #3a0f1233;display:flex;overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;padding:14px 14px 10px;text-decoration:none;font-size:15px;line-height:22px}
-nav a:first-child{margin-left:auto}nav a:last-child{margin-right:auto}
-nav a:hover{text-decoration:underline}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2,h3{font-family:var(--titular);font-weight:400;font-variation-settings:"opsz" 26;text-wrap:balance}
+h2{font-size:clamp(42px,5.6vw,76px);line-height:1.04;letter-spacing:-.015em}
+h3{font-size:clamp(28px,2.9vw,38px);line-height:1.12}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--terracota);outline-offset:4px}
+section{padding:clamp(88px,11vw,168px) max(6vw,22px)}
+.ancho{max-width:1120px;margin:auto}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px 10px;background:var(--terracota);color:#fffaf0;border:0;font:inherit;line-height:1.3;text-decoration:none;cursor:pointer}
+.boton:hover{background:#8a3c24}
+.enlace{display:inline-block;padding:10px 0;color:var(--terracota)}
+.dibujo{fill:none;stroke:var(--tinta);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block;overflow:visible}
+.dibujo .o{fill:#757b5455;stroke:none}.dibujo .t{fill:#a54c3045;stroke:none}.dibujo .d{fill:#ecc87380;stroke:none}
 
-#portada{background:var(--amarillo);padding:0;min-height:min(100svh,900px);display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);overflow:hidden}
-#portada>img{width:100%;height:min(100svh,900px);object-fit:cover;object-position:50% 12%}
-#portada div{align-self:center;padding:0 5vw 0 4vw;position:relative}
-h1{font:400 clamp(60px,10.5vw,164px)/.93 Abril,Georgia,serif;color:var(--granate)}
-#portada p{font:400 clamp(20px,2.3vw,32px)/1.3 Abril,Georgia,serif;margin-top:1.1em}
+/* cabecera */
+header{position:sticky;top:0;z-index:20;height:72px;margin-bottom:-72px;padding:0 max(3vw,18px);display:flex;align-items:center;gap:30px;color:#fffaf0;transition:background .25s,color .25s}
+header.fija{background:var(--marfil);color:var(--tinta);box-shadow:0 1px var(--linea)}
+header>a:first-child{font:400 25px/1 var(--titular);text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:26px;font-size:16px}
+header nav a{text-decoration:none;padding:12px 0}header nav a:hover{text-decoration:underline}
+header .boton{min-height:44px;padding:10px 18px 8px;font-size:16px}
+details{position:relative;display:none}
+summary{list-style:none;cursor:pointer;padding:10px 0;font-size:16px}summary::-webkit-details-marker{display:none}
+details nav{position:absolute;right:-60px;top:50px;flex-direction:column;gap:0;background:var(--marfil);color:var(--tinta);padding:10px 24px;width:210px;box-shadow:0 8px 28px #33361f33}
 
-.parada{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
-.parada.vuelta{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
-.lamina{position:relative}
-.lamina>img:first-child{width:100%}
-.hora{font:400 clamp(60px,8vw,104px)/1 Abril,Georgia,serif;color:var(--granate)}
-h3{font:400 clamp(42px,4.8vw,62px)/1.05 Letra,cursive;margin:.1em 0 .35em}
-.texto p+p{margin-top:1em}
-.mapa{display:inline-block;margin-top:18px;padding:10px 0;font-size:16px}
-.hilo{display:block;margin:12px auto;width:min(420px,60%);height:auto;fill:none;stroke:var(--tinta);stroke-width:2;stroke-linecap:round}
-.bus{max-width:640px;margin:auto;text-align:center}
+/* portada + día comparten el hilo */
+#inicio{background:var(--marfil);position:relative;isolation:isolate;overflow:clip}
+#hilo{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#portada{background:var(--oliva);color:#fffaf0;padding:0;height:100svh;min-height:600px;max-height:1050px;position:relative;overflow:clip}
+#portada img{position:absolute;z-index:2;right:3vw;top:9%;width:auto;height:min(135%,90vw);max-width:none}
+#portada div{position:absolute;z-index:3;left:max(6vw,22px);bottom:clamp(44px,9vh,96px)}
+h1{font-size:clamp(76px,12.2vw,212px);line-height:.86;letter-spacing:-.035em;font-variation-settings:"opsz" 52}
+h1 i{font-size:.8em;letter-spacing:0}
+#portada .fecha{font:400 clamp(24px,2.3vw,34px)/1.3 var(--titular);margin-top:1.3em}
+#portada .frase{font-size:19px;margin:.5em 0 1.6em;max-width:40vw;text-wrap:balance}
 
-#fotos{background:var(--amarillo);padding-block:clamp(56px,7vw,96px);overflow:hidden}
-.fotos{display:flex;justify-content:center;max-width:1240px;margin:auto;position:relative}
-.polaroid{background:#fbfaf6;padding:10px 10px 38px;box-shadow:0 5px 16px #3a0f1240;flex:0 1 270px;margin:0 -12px}
-.polaroid img{width:100%;aspect-ratio:1;object-fit:cover}
-.polaroid:nth-child(1){transform:rotate(-6deg)}.polaroid:nth-child(2){transform:translateY(34px) rotate(3deg)}.polaroid:nth-child(3){transform:rotate(-2deg);z-index:2}.polaroid:nth-child(4){transform:translateY(30px) rotate(5deg)}.polaroid:nth-child(5){transform:translateY(-6px) rotate(-4deg)}
+#dia{position:relative}
+#dia h2{position:relative;z-index:2;margin-bottom:clamp(56px,7vw,110px)}
+.parada{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:center}
+.parada+.parada{margin-top:clamp(72px,9vw,140px)}
+.nudo{position:relative;z-index:2;grid-column:2;grid-row:1;justify-self:center;width:15px;height:15px;border-radius:50%;background:var(--terracota);box-shadow:0 0 0 7px var(--marfil)}
+.ilus{grid-row:1;grid-column:1}.texto{grid-row:1;grid-column:3;position:relative;z-index:2}
+.nudo img{position:absolute;width:84px;max-width:none;left:50%;top:50%;transform:translate(-50%,-32%)}
+.parada:nth-child(even) .ilus{grid-column:3}.parada:nth-child(even) .texto{grid-column:1;text-align:right}
+.ilus img{width:100%;mix-blend-mode:multiply}
+.ilus .dibujo{width:min(280px,80%);height:auto}
+.hora{font:400 clamp(46px,5vw,70px)/1 var(--titular);font-variation-settings:"opsz" 26;color:var(--terracota);margin-bottom:.22em}
+.texto p:not(.hora){margin-top:12px}
 
-#vispera{background-color:var(--verde);background-image:linear-gradient(#ffffff70 1px,transparent 1px),linear-gradient(90deg,#ffffff70 1px,transparent 1px);background-size:44px 44px;overflow:hidden}
-.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
-#alojamiento{overflow:hidden}
-#alojamiento ul{list-style:none;padding:0;margin:28px 0}
-#alojamiento li{padding:12px 0 8px;border-bottom:1px solid #fbeee04d}
-.codigo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
-.codigo b{font-weight:400;background:var(--melo);color:var(--tinta);padding:12px 14px 8px;overflow-wrap:anywhere}
-button{font:inherit;cursor:pointer;min-height:46px;padding:11px 22px 7px;border:0;background:var(--granate);color:var(--crema)}
-button:hover{background:#560000}
-.codigo button{background:none;color:var(--crema);border:1px solid}
+#fotos{padding:0 0 clamp(88px,11vw,168px)}
+.tira{display:flex;gap:16px;overflow-x:auto;padding:0 max(6vw,22px);scroll-snap-type:x proximity;scroll-padding:0 max(6vw,22px);scrollbar-width:thin;scrollbar-color:var(--oliva) transparent;padding-bottom:18px}
+.tira img{flex:none;width:clamp(230px,25vw,350px);aspect-ratio:3/4;object-fit:cover;scroll-snap-align:start;filter:saturate(.78) sepia(.12)}
 
-form{max-width:720px;display:grid;gap:34px;margin-top:36px}
+#vispera{background:var(--arena)}
+.dos{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,8vw,120px);align-items:center}
+#vispera .dibujo{width:210px;height:auto;margin-bottom:34px}
+dl.cita{display:grid;grid-template-columns:auto 1fr;gap:0 26px;margin-top:28px}
+.cita dt,.cita dd{padding:13px 0 9px;border-top:1px solid var(--linea)}
+.cita dd{font:400 23px/1.3 var(--titular);padding-top:10px}
+
+.codigo{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;margin:40px 0 36px;padding:26px 0;border-block:1px solid var(--linea)}
+.codigo b{display:block;font:400 clamp(25px,3.2vw,38px)/1.3 "Courier P",monospace;color:var(--terracota);overflow-wrap:anywhere}
+.hoteles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.hotel{background:#fffcf4;padding:28px 22px 20px;display:flex;flex-direction:column;font-size:16px;line-height:1.55}
+.hotel h3{font-size:27px;margin:4px 0 16px}
+.hotel p+p{margin-top:10px}
+.hotel .pie{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:0 20px}
+
+#cuestionario{background:var(--oliva);color:#fffaf0}
+#cuestionario .dos{align-items:start;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+#cuestionario h2+p{margin-top:22px;font-size:19px}
+form{background:var(--marfil);color:var(--tinta);padding:clamp(26px,4vw,56px);display:grid;gap:34px}
 fieldset{border:0;padding:0;margin:0}
-legend,.et{display:block;padding:0;font-size:19px;margin-bottom:12px}
-input[type=text],textarea{width:100%;font:inherit;color:inherit;background:#fffdf8;border:1px solid var(--tinta);border-radius:0;padding:13px 14px 9px}
-textarea{min-height:112px;resize:vertical}
-.ops{display:flex;flex-wrap:wrap;gap:10px}
-.ops label{position:relative;cursor:pointer}
+legend,.et{display:block;padding:0;font:400 23px/1.3 var(--titular);margin-bottom:12px}
+input[type=text],textarea{width:100%;font:inherit;color:inherit;background:#fffcf4;border:1px solid var(--oliva);border-radius:0;padding:14px 14px 11px}
+textarea{min-height:110px;resize:vertical}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ops label{position:relative}
 .ops input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
-.ops span{display:block;border:1px solid var(--tinta);padding:11px 18px 7px;background:#fffdf8}
-.ops input:checked+span{background:var(--granate);color:var(--crema);border-color:var(--granate)}
-.ops input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:3px}
+.ops span{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;min-height:52px;border:1px solid var(--oliva);padding:11px 10px 8px;background:#fffcf4;line-height:1.3}
+.ops input:checked+span{background:var(--oliva);color:#fffaf0}
+.ops input:focus-visible+span{outline:2px solid var(--terracota);outline-offset:3px}
+form .boton{width:100%;min-height:56px;font-size:18px}
 #estado:empty{display:none}
 [hidden]{display:none!important}
 
-.notas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:64px}
-.nota{color:var(--tinta);padding:52px clamp(22px,3vw,40px) 44px;position:relative;background:#c9c0a4}
-.nota:nth-child(2){background:#f1e5dc}
-.nota h3{font:inherit;font-size:19px;position:absolute;top:-22px;left:20px;margin:0;background:var(--melo);padding:9px 14px 4px}
-.nota p+p{margin-top:1em}
-#regalo{background:var(--amarillo);text-align:center;overflow:hidden}
-#regalo p{max-width:34em;margin:20px auto 0}
-footer{background:var(--granate);color:var(--crema);text-align:center;padding:34px 20px 28px}
-footer b{font:400 28px/1.2 Abril,Georgia,serif;display:block}
+.notas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,8vw,120px);margin-top:clamp(44px,5vw,72px)}
+.notas .dibujo{height:92px;width:auto;margin-bottom:24px}
+.notas p{margin-top:14px;max-width:34em}
+#regalo{background:var(--arena);text-align:center;position:relative;overflow:clip}
+#regalo .dibujo{width:120px;margin:0 auto 26px}
+#regalo p{margin-top:18px}
+.rama{position:absolute;width:clamp(96px,14vw,190px);left:5vw;bottom:-22px;transform:rotate(14deg)}
+footer{background:var(--oliva);color:#fffaf0;text-align:center;padding:64px 22px 48px}
+footer b{font:400 clamp(38px,5vw,60px)/1.1 var(--titular);display:block;margin-bottom:10px}
 
-@media(max-width:760px){
- #portada{display:block;min-height:0}
- #portada>img{height:auto;aspect-ratio:1033/1800;max-height:none}
- #portada::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#2a0a00d9 75%)}
- #portada div{position:absolute;z-index:1;left:0;right:0;bottom:36px;padding:0 24px}
- h1{color:#fffaf0;font-size:clamp(58px,18.5vw,120px)}#portada p{color:#fffaf0}
- .parada,.parada.vuelta,.dos,.notas{grid-template-columns:minmax(0,1fr)}
- .vuelta .lamina{order:-1;margin-top:28px}
- .parada:not(.vuelta) .lamina{margin-top:20px}
- nav a:first-child{margin-left:6px}
- .fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0}
- .polaroid{margin:0 -4px;padding:8px 8px 28px}
- .polaroid:nth-child(5){grid-column:1/-1;width:58%;justify-self:center;margin-top:-6px}
- .notas{gap:56px}
+@media(max-width:1020px){header nav{display:none}details{display:block}details[open] nav{display:flex}.hoteles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ #portada{max-height:1000px}
+ #portada img{right:auto;left:50%;transform:translateX(-50%);top:66px;height:auto;width:min(112vw,60svh)}
+ #portada::after{content:"";position:absolute;inset:32% 0 0;z-index:2;background:linear-gradient(#757b5400,#666c47 52%,#5e6440)}
+ #portada div{left:22px;right:22px;bottom:34px}
+ h1{font-size:clamp(66px,21.5vw,130px)}
+ #portada .fecha{margin-top:.75em}#portada .frase{max-width:none;font-size:17px;line-height:1.45;text-wrap:balance;margin:.4em 0 1.2em}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:760px){
+ header{gap:18px}header .boton{padding-inline:14px}
+ #dia{padding-inline:22px}#dia h2{margin-bottom:104px}
+ .nudo img{width:58px}
+ .parada{grid-template-columns:34px minmax(0,1fr);gap:22px 14px;align-items:start}
+ .nudo{grid-column:1;grid-row:1;margin-top:18px}
+ .parada .texto,.parada:nth-child(even) .texto{grid-column:2;grid-row:1;text-align:left}
+ .parada .ilus,.parada:nth-child(even) .ilus{grid-column:2;grid-row:2}
+ .ilus .dibujo{width:190px}
+ .tira img{width:66vw}
+ .dos,#cuestionario .dos,.notas{grid-template-columns:minmax(0,1fr)}
+ form{margin-inline:-8px}
+ #regalo{padding-bottom:150px}
+}
+@media(max-width:560px){.hoteles{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}header{transition:none}}
 </style></head><body>
 
-<section id="portada"><img src="img/portada.jpg" alt="Soraya y Carlos, cogidos y sonriendo" width="1033" height="1800">
-<div><h1>Soraya &amp;<br>Carlos</h1><p>18 de septiembre de 2027</p></div></section>
-
-<nav aria-label="Secciones"><a href="#dia">El día</a><a href="#vispera">La víspera</a><a href="#alojamiento">Alojamiento</a><a href="#cuestionario">Cuestionario</a><a href="#detalles">Detalles</a><a href="#regalo">Regalo</a></nav>
+<header id="cab"><a href="#portada" aria-label="Soraya y Carlos, inicio">S &amp; C</a>
+<nav aria-label="Secciones"><a href="#dia">El día</a><a href="#vispera">La víspera</a><a href="#alojamiento">Alojamiento</a><a href="#detalles">Detalles</a><a href="#regalo">Regalo</a></nav>
+<details id="menu"><summary>Menú</summary><nav aria-label="Menú"><a href="#dia">El día</a><a href="#vispera">La víspera</a><a href="#alojamiento">Alojamiento</a><a href="#detalles">Detalles</a><a href="#regalo">Regalo</a></nav></details>
+<a class="boton" href="#cuestionario">Confirmar</a></header>
 
 <main>
-<section id="dia"><div class="ancho">
- <div class="parada">
-  <div class="lamina"><img src="img/catedral.jpg" alt="La catedral de Burgos dibujada a lápiz" width="1600" height="1066"><img class="flor" src="img/flor-amarilla.webp" alt="" style="width:27%;left:-5%;top:-15%"></div>
-  <div class="texto"><p class="hora">12:00</p><h2 style="font-size:clamp(46px,5vw,64px);margin:.1em 0 .35em">Catedral de Burgos</h2>
-   <p>Celebramos nuestra boda en la Catedral de Burgos. Plaza Santa María, s/n.</p>
-   <p><span class="cinta">Te esperamos a las 12:00 en la Capilla de Santa Tecla</span></p>
-   <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=Catedral+de+Burgos" target="_blank" rel="noopener">Ver en el mapa</a></div>
- </div>
- <svg class="hilo" viewBox="0 0 420 110" aria-hidden="true"><path d="M40 6c-6 50 60 66 120 44s60-46 32-44-20 62 60 60 110-14 122 32"/><path d="m360 88 15 12 8-18"/></svg>
- <div class="bus"><p class="hora">14:00</p><h3>¡Os lo ponemos fácil!</h3>
-  <p>Encontraréis unos autobuses que salen a las 14:00 desde la <span class="cinta">Calle de la Merced, n.º 13</span> hasta el Palacio de Saldañuela.</p>
-  <a class="mapa" href="#cuestionario">Dinos si vas a venir en autobús</a></div>
- <svg class="hilo" viewBox="0 0 420 110" aria-hidden="true"><path d="M50 6c10 60 90 80 150 46s34-52 12-40 6 60 80 54 90-6 92 34"/><path d="m370 88 14 12 9-17"/></svg>
- <div class="parada vuelta">
-  <div class="texto"><h3 style="font-size:clamp(50px,6vw,76px)">Palacio de Saldañuela</h3>
-   <p>A 10 kilómetros de Burgos os esperaremos en el Palacio de Saldañuela, para dar comienzo a los primeros brindis.</p>
-   <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=Palacio+de+Salda%C3%B1uela+Burgos" target="_blank" rel="noopener">Ver en el mapa</a></div>
-  <div class="lamina"><img src="img/palacio.jpg" alt="El Palacio de Saldañuela pintado en acuarela" width="1066" height="928"><img class="flor" src="img/flor-amarilla.webp" alt="" style="width:27%;left:-11%;bottom:-8%;transform:rotate(70deg)"><img class="flor" src="img/rama.webp" alt="" style="width:20%;right:-3%;top:-16%"></div>
- </div>
+<div id="inicio">
+<svg id="hilo" aria-hidden="true"><defs><linearGradient id="tono" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ecc873"/><stop offset="1" stop-color="#a54c30"/></linearGradient></defs><path id="trazo" pathLength="1" stroke="url(#tono)"/></svg>
+
+<section id="portada"><img src="img/pareja.webp" alt="Soraya y Carlos, cogidos y sonriendo" width="1148" height="2000">
+<div><h1>Soraya<br><i>&amp;</i> Carlos</h1><p class="fecha">18 de septiembre de 2027</p><p class="frase">Nos casamos y queremos celebrarlo contigo</p><a class="boton" href="#cuestionario">Confirma tu asistencia</a></div></section>
+
+<section id="dia"><div class="ancho"><h2>El día</h2><ol>
+ <li class="parada"><span class="nudo"></span><div class="ilus"><img src="img/catedral.jpg" alt="La catedral de Burgos dibujada a lápiz" width="1600" height="1066"></div>
+  <div class="texto"><p class="hora">12:00</p><h3>Catedral de Burgos</h3><p>Celebramos nuestra boda en la Catedral de Burgos. Te esperamos en la Capilla de Santa Tecla.</p><p>Plaza Santa María, s/n</p><a class="enlace" href="https://www.google.com/maps/search/?api=1&query=Catedral+de+Burgos" target="_blank" rel="noopener">Abrir en el mapa</a></div></li>
+ <li class="parada"><span class="nudo"></span><div class="ilus"><svg class="dibujo" viewBox="0 0 280 150" role="img" aria-label="Un autobús"><path class="o" d="M22 42q3-22 26-22h178q24 0 29 26l8 38v32H20z"/><path class="t" d="M20 88h244v14H20z"/><path d="M18 116V46q0-26 28-26h180q23 0 28 25l9 41v30h-21M194 116H92M44 116H18"/><path d="M32 38h42v34H32zM84 38h42v34H84zM136 38h42v34h-42zM190 38h34q12 0 15 13l5 21h-54zM19 88h244M19 102h245"/><circle cx="68" cy="116" r="20"/><circle cx="68" cy="116" r="9"/><circle cx="218" cy="116" r="20"/><circle cx="218" cy="116" r="9"/><path d="M38 64l18-20M46 68l20-22M92 62l16-18M98 68l20-22M144 62l16-18M150 68l20-22M200 64l14-18M4 138h272M30 144h52M190 144h60"/></svg></div>
+  <div class="texto"><p class="hora">14:00</p><h3>¡Os lo ponemos fácil!</h3><p>Encontraréis unos autobuses que salen a las 14:00 hasta el Palacio de Saldañuela.</p><p>Calle de la Merced, n.º 13</p><a class="enlace" href="https://www.google.com/maps/search/?api=1&query=Calle+de+la+Merced+13+Burgos" target="_blank" rel="noopener">Abrir en el mapa</a></div></li>
+ <li class="parada"><span class="nudo"><img src="img/flor-amarilla.webp" alt="" width="400" height="359"></span><div class="ilus"><img src="img/palacio.jpg" alt="El Palacio de Saldañuela pintado en acuarela" width="1066" height="928"></div>
+  <div class="texto"><p class="hora">Y después</p><h3>Palacio de Saldañuela</h3><p>A 10 kilómetros de Burgos os esperaremos para dar comienzo a los primeros brindis.</p><a class="enlace" href="https://www.google.com/maps/search/?api=1&query=Palacio+de+Salda%C3%B1uela+Burgos" target="_blank" rel="noopener">Abrir en el mapa</a></div></li>
+</ol></div></section>
+</div>
+
+<section id="fotos" aria-label="Fotos de Soraya y Carlos"><div class="tira" tabindex="0">
+ <img src="img/foto-barca.jpg" alt="Abrazados en una barca al atardecer" width="780" height="1040" loading="lazy"><img src="img/foto-anillo.jpg" alt="Sonriendo, con el anillo de pedida" width="780" height="1040" loading="lazy"><img src="img/foto-arrozal.jpg" alt="De espaldas, mirando unos arrozales" width="780" height="1040" loading="lazy"><img src="img/foto-jardin.jpg" alt="Paseando por un jardín, vestidos de fiesta" width="780" height="1040" loading="lazy"><img src="img/foto-templo.jpg" alt="Ante una puerta de piedra frente al mar" width="780" height="1040" loading="lazy">
 </div></section>
 
-<section id="fotos" aria-label="Fotos de Soraya y Carlos"><div class="fotos">
- <div class="polaroid"><img src="img/foto-templo.jpg" alt="Soraya y Carlos ante una puerta de piedra frente al mar" loading="lazy"></div>
- <div class="polaroid"><img src="img/foto-barca.jpg" alt="Abrazados en una barca al atardecer" loading="lazy"></div>
- <div class="polaroid"><img src="img/foto-anillo.jpg" alt="Sonriendo, con el anillo de pedida" loading="lazy"></div>
- <div class="polaroid"><img src="img/foto-arrozal.jpg" alt="De espaldas, mirando unos arrozales" loading="lazy"></div>
- <div class="polaroid"><img src="img/foto-jardin.jpg" alt="Paseando por un jardín, vestidos de fiesta" loading="lazy"></div>
-</div></section>
+<section id="vispera"><div class="ancho dos">
+ <div><svg class="dibujo" viewBox="0 0 210 74" role="img" aria-label="Una gilda"><ellipse class="o" cx="52" cy="38" rx="22" ry="18"/><ellipse class="o" cx="160" cy="38" rx="22" ry="18"/><path class="t" d="M80 26q14-16 26 0t28 0v22q-14 16-28 0t-26 0z"/><path d="M4 42l202-9"/><ellipse cx="50" cy="37" rx="22" ry="18"/><circle cx="66" cy="33" r="4"/><ellipse cx="158" cy="36" rx="22" ry="18"/><circle cx="174" cy="32" r="4"/><path d="M78 25q14-17 27 0t27 0M78 48q14 17 27 0t27 0M78 25v23M132 25v23M86 30l-4 12M94 26l-6 22M118 34l-6 16M126 32l-6 20M38 44l10 6M36 36l18 12"/></svg>
+ <h2>Antes del día “de marras”</h2></div>
+ <div><p>Para los que ya estéis por las Tierras del Cid, os proponemos unos vinos y unas gildas.</p>
+ <dl class="cita"><dt>Día</dt><dd>Viernes, 17 de septiembre</dd><dt>Hora</dt><dd>19:30</dd><dt>Lugar</dt><dd>“El Victoria”, en plena Plaza de Santa María</dd></dl></div></div></section>
 
-<section id="vispera"><img class="flor" src="img/flor-roja.webp" alt="" style="width:clamp(120px,19vw,270px);right:-4vw;bottom:-4vw">
-<div class="ancho dos"><h2>Antes del día “de marras”</h2>
- <div class="texto" style="padding-bottom:clamp(60px,9vw,120px)"><p>Para los que ya estéis por las Tierras del Cid, el viernes 17 de septiembre os proponemos unos vinos y unas gildas.</p>
- <p class="hora" style="margin-top:.4em">19:30</p><p style="margin-top:.4em"><span class="cinta">Os esperamos en “El Victoria”</span></p><p style="margin-top:.6em">En plena Plaza de Santa María.</p></div></div></section>
+<section id="alojamiento"><div class="ancho"><h2>Alojamiento</h2>
+ <div class="codigo"><div>Código de descuento para los hoteles del Grupo Rice<b id="codigo">BODASORAYAYCARLOS</b></div><button class="boton" type="button" id="copiar">Copiar código</button></div>
+ <div class="hoteles" id="hoteles"></div>
+ <p style="margin-top:26px">Al reservar, escribid el código en el apartado “CÓDIGO PROMO” de la web del grupo.</p></div></section>
 
-<section id="alojamiento" class="oscuro"><div class="ancho dos">
- <div><h2>Alojamiento</h2><p style="margin-top:24px">Os dejamos un código de descuento para los hoteles del “Grupo Rice”.</p>
- <ul><li>Hotel RICE Bulevar 3*</li><li>Hotel RICE Reyes Católicos 4*</li><li>Hotel RICE Palacio de los Blasones 4* Sup.</li><li>Apartamentos Eleven Rooms</li></ul>
- <p>Podéis encontrarlos en <a href="https://www.ricehotelesburgos.com/" target="_blank" rel="noopener">ricehotelesburgos.com</a>. En el apartado “CÓDIGO PROMO” podéis añadir:</p>
- <div class="codigo"><b id="codigo">BODASORAYAYCARLOS</b><button type="button" id="copiar">Copiar código</button></div></div>
- <img src="img/flores-collage.webp" alt="" width="684" height="572" style="width:100%;max-width:480px;height:auto;justify-self:center">
-</div></section>
-
-<section id="cuestionario"><div class="ancho dos" style="align-items:start;grid-template-columns:minmax(0,1fr)">
- <div><h2>Cuestionario</h2><p style="margin-top:12px">Rellenad uno por persona, por favor.</p>
+<section id="cuestionario"><div class="ancho dos">
+ <div><h2>Confirma tu asistencia</h2><p>Rellenad un cuestionario por persona, por favor.</p></div>
  <form id="form" name="cuestionario">
   <p hidden><label>No rellenar <input name="web" id="web" tabindex="-1" autocomplete="off"></label></p>
   <div><label class="et" for="nombre">Nombre y apellidos</label><input type="text" id="nombre" name="nombre" autocomplete="name" required maxlength="120"></div>
   <fieldset><legend>¿Vendrás a la boda?</legend><div class="ops"><label><input type="radio" id="as-si" name="asistencia" value="Sí" required><span>Sí</span></label><label><input type="radio" id="as-no" name="asistencia" value="No"><span>No</span></label></div></fieldset>
   <fieldset class="viene"><legend>¿Vas a utilizar el autobús?</legend><div class="ops"><label><input type="radio" id="b-ida" name="autobus" value="Solo ida" required><span>Solo a la ida</span></label><label><input type="radio" id="b-vuelta" name="autobus" value="Solo vuelta"><span>Solo a la vuelta</span></label><label><input type="radio" id="b-ambos" name="autobus" value="Ida y vuelta"><span>Ida y vuelta</span></label><label><input type="radio" id="b-no" name="autobus" value="No"><span>No lo necesito</span></label></div></fieldset>
   <div class="viene"><label class="et" for="alergias">¿Tienes algún tipo de intolerancia, alergia, etc. que debamos saber?</label><textarea id="alergias" name="alergias" maxlength="1000"></textarea></div>
-  <div><button id="enviar">Enviar respuesta</button></div>
+  <div><button class="boton" id="enviar">Enviar respuesta</button></div>
   <p id="estado" role="status"></p>
- </form></div>
- </div></section>
+ </form></div></section>
 
-<section id="detalles" class="oscuro"><div class="ancho"><h2 style="text-align:center">Detalles</h2><div class="notas">
- <div class="nota"><h3>Accesibilidad</h3><p>Para mis preciosas invitadas: deciros que el suelo donde se celebrará el cóctel del Palacio de Saldañuela es un suelo empedrado.</p><p>Os sugiero que abandonéis los tacones de aguja y vengáis cómodas. 😉</p></div>
- <div class="nota"><h3>Menú</h3><p>Como sabes, estamos en Burgos: lo mejor es el vino y la gastronomía.</p><p>Aun así, indícanos tus intolerancias, alergias, etc. en el <a href="#cuestionario">cuestionario</a>.</p></div>
+<section id="detalles"><div class="ancho"><h2>Detalles</h2><div class="notas">
+ <div><svg class="dibujo" viewBox="0 0 150 92" aria-hidden="true"><path class="t" d="M18 12q8 28 38 34t52 12q14 4 14 12H84Q58 66 44 48 34 36 26 40z"/><path d="M18 10q8 28 38 34t54 13q14 4 14 13H86Q60 66 44 48 32 36 24 42l-4 28h-6Q18 38 18 10zM60 46q6 10 22 12M92 54l-6 12M102 57l-5 12"/><path class="o" d="M4 74h30v14H4zM74 74h32v14H74z"/><path d="M4 76q15-5 30 0v11q-15 4-30 0zM39 76q15-5 30 0v11q-15 4-30 0zM74 76q15-5 32 0v11q-16 4-32 0zM111 76q15-5 32 0v11q-16 4-32 0z"/></svg>
+  <h3>Accesibilidad</h3><p>Para mis preciosas invitadas: deciros que el suelo donde se celebrará el cóctel del Palacio de Saldañuela es un suelo empedrado.</p><p>Os sugiero que abandonéis los tacones de aguja y vengáis cómodas. 😉</p></div>
+ <div><svg class="dibujo" viewBox="0 0 150 92" aria-hidden="true"><path class="t" d="M23 30h32q0 24-16 24T23 30z"/><path d="M22 6h34q6 48-17 48T22 6zM39 54v32M25 88q14-5 28 0M23 30q16 5 32 0M30 36l-2 10M36 38l-2 12"/><path class="d" d="M76 60h64q-4 22-32 22T76 60z"/><path d="M70 60h74q-4 24-37 24T70 60zM92 86h30M82 60q2-14 14-12 6-14 18-6 12-4 14 8 8 0 8 10M84 68l8 10M94 68l8 11"/></svg>
+  <h3>Menú</h3><p>Como sabes, estamos en Burgos: lo mejor es el vino y la gastronomía.</p><p>Aun así, indícanos tus intolerancias, alergias, etc. en el <a href="#cuestionario">cuestionario</a>.</p></div>
 </div></div></section>
 
-<section id="regalo"><img class="flor" src="img/flor-rosa.webp" alt="" style="width:clamp(130px,20vw,260px);left:-26px;bottom:-40px;transform:rotate(18deg)"><div class="ancho" style="padding-bottom:60px"><h2>Regalo</h2><p>Muy pronto os lo contamos aquí.</p></div></section>
+<section id="regalo"><img class="rama" src="img/rama.webp" alt="" width="229" height="320" loading="lazy"><svg class="dibujo" viewBox="0 0 120 104" aria-hidden="true"><path class="o" d="M16 50h88v50H16z"/><path class="t" d="M53 32h14v68H53z"/><path d="M10 32h100v18H10zM16 50v50h88V50M53 32v68M67 32v68M60 32Q34 30 32 16T60 30Q62 2 82 8T60 32M24 60l-2 12M32 58l-4 20M40 58l-4 24M78 60l-4 18M86 58l-4 24"/></svg><h2>Regalo</h2><p>Muy pronto os lo contamos aquí.</p></section>
 </main>
 <footer><b>Soraya &amp; Carlos</b>18 de septiembre de 2027, Burgos</footer>
 
 <script>
 {
-// Dirección del script de Google (termina en /exec). Mientras esté vacía, el cuestionario avisa de que no envía nada.
+// Dirección del script de Google (termina en /exec). Si está vacía, el cuestionario avisa de que no envía nada.
 const ENVIO='https://script.google.com/macros/s/AKfycbxEWHrXNDXM4SGtbgE3K_Wrksg7FiF_Q9Y-9zaZO0lpUGF2KCFV1zGDPnm78aO69naA/exec';
+const WEB='https://www.ricehotelesburgos.com/';
+// Distancias aproximadas a la catedral.
+const HOTELES=[
+ {n:'Palacio de los Blasones',c:'Hotel, 4 estrellas sup.',d:'C/ Fernán González, 6\u2060-\u206010',l:'A unos 300 m de la catedral',t:'947 271 000'},
+ {n:'Eleven Rooms',c:'Apartamentos',d:'C/ Llana de Afuera, 11',l:'A pocos pasos de la catedral',t:'621 218 932'},
+ {n:'Bulevar',c:'Hotel, 3 estrellas',d:'C/ Bonifacio Zamora de Usabel, 1\u00a0A',l:'A unos 10-15 min a pie de la catedral',t:'947 203 000'},
+ {n:'Reyes Católicos',c:'Hotel, 4 estrellas',d:'Avda. Reyes Católicos,\u00a030',l:'A algo más de 1 km de la catedral',t:'947 222 300'}];
 const $=id=>document.getElementById(id), form=$('form'), estado=$('estado');
+$('hoteles').innerHTML=HOTELES.map(h=>`<article class="hotel"><p>${h.c}</p><h3>${h.n}</h3><p>${h.d}</p><p>${h.l}</p><p><a href="tel:+34${h.t.replace(/ /g,'')}">${h.t}</a></p><div class="pie"><a class="enlace" href="${WEB}" target="_blank" rel="noopener">Reservar</a><a class="enlace" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Rice '+h.n+' '+h.d+' Burgos')}" target="_blank" rel="noopener">Mapa</a></div></article>`).join('');
+
+// Hilo: rodea a la pareja en la portada y baja uniendo las paradas del día.
+const ini=$('inicio'), trazo=$('trazo'), quieto=matchMedia('(prefers-reduced-motion:reduce)');
+const dibujar=()=>{
+  const b=ini.getBoundingClientRect(), w=b.width, h=$('portada').offsetHeight, movil=w<=760, alta=movil||innerWidth<=innerHeight;
+  const p=[...document.querySelectorAll('.nudo')].map(n=>{const r=n.getBoundingClientRect();return[r.left-b.left+r.width/2,r.top-b.top+r.height/2]});
+  const X=k=>(k*w).toFixed(1), Y=k=>(k*h).toFixed(1), [x0,y0]=p[0];
+  let d=alta
+    ?`M-8 ${Y(.2)}C${X(.2)} ${Y(.1)} ${X(.3)} ${Y(.34)} ${X(.5)} ${Y(.3)}S${X(.9)} ${Y(.12)} ${X(.93)} ${Y(.2)}S${X(.78)} ${Y(.3)} ${X(.84)} ${Y(.2)}S${X(1.02)} ${Y(.5)} ${X(.95)} ${Y(.72)}S${X(.9)} ${Y(1)} ${X(.9)} ${Y(1)+' '}L${X(.9)} ${h+70}C${X(.9)} ${(y0-50).toFixed(1)} ${x0} ${(y0-110).toFixed(1)} ${x0} ${y0}`
+    :`M-8 ${Y(.3)}C${X(.12)} ${Y(.08)} ${X(.3)} ${Y(.12)} ${X(.42)} ${Y(.26)}S${X(.7)} ${Y(.5)} ${X(.8)} ${Y(.4)}S${X(.985)} ${Y(.2)} ${X(.97)} ${Y(.34)}S${X(.9)} ${Y(.44)} ${X(.93)} ${Y(.3)}S${X(1)} ${Y(.62)} ${X(.86)} ${Y(.74)}S${X(.52)} ${Y(.72)} ${X(.52)} ${Y(.86)}S${X(.585)} ${Y(.93)} ${X(.56)} ${Y(.84)}S${X(.5)} ${Y(.94)} ${X(.5)} ${Y(1.06)}S${x0} ${(y0-120).toFixed(1)} ${x0} ${y0}`;
+  const o=movil?9:34;
+  p.slice(1).forEach(([x,y],i)=>{const[a,c]=p[i],m=(y-c)/2,s=i%2?-1:1;d+=`C${a+s*o} ${c+m*.5} ${a+s*o} ${c+m*.7} ${a} ${c+m}S${x-s*o} ${y-m*.4} ${x} ${y}`});
+  $('hilo').setAttribute('viewBox',`0 0 ${w} ${b.height}`);trazo.setAttribute('d',d);
+  $('tono').setAttribute('y1',h-6);$('tono').setAttribute('y2',h+6);
+  alBajar();
+};
+const alBajar=()=>{
+  $('cab').classList.toggle('fija',scrollY>$('portada').offsetHeight-90);
+  if(quieto.matches){trazo.style.strokeDasharray='none';return}
+  const alto=ini.offsetHeight, visto=Math.min(1,Math.max(.5,(scrollY+innerHeight*.8)/alto*1.08));
+  trazo.style.strokeDasharray=`${visto} 1.1`;
+};
+const obs=new ResizeObserver(dibujar);obs.observe(ini);
+addEventListener('scroll',alBajar,{passive:true});dibujar();
+$('menu').addEventListener('click',e=>{if(e.target.closest('a'))$('menu').open=false});
+
 const ajustar=()=>{const no=$('as-no').checked;for(const e of document.querySelectorAll('.viene')){e.hidden=no;e.querySelectorAll('input,textarea').forEach(c=>c.disabled=no)}};
 form.addEventListener('change',ajustar);
 form.addEventListener('submit',async ev=>{
   ev.preventDefault();
-  if(!ENVIO){estado.textContent='Vista previa: el cuestionario todavía no está conectado y tu respuesta no se ha enviado.';return}
+  if(!ENVIO){estado.textContent='El cuestionario todavía no está conectado y tu respuesta no se ha enviado.';return}
   $('enviar').disabled=true;estado.textContent='Enviando…';
   try{
     const r=await fetch(ENVIO,{method:'POST',body:new URLSearchParams(new FormData(form))});
