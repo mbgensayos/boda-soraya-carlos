@@ -57,6 +57,22 @@ function hoja_() {
     h = libro.insertSheet(HOJA);
     h.setFrozenRows(1);
   }
-  h.getRange(1, 1, 1, COLUMNAS.length).setValues([COLUMNAS]);
+  if (h.getRange(1, 6).getValue() !== COLUMNAS[5]) {
+    h.getRange(1, 1, 1, COLUMNAS.length).setValues([COLUMNAS]);
+    separar_(h);
+  }
   return h;
+}
+
+// Reparte en columnas las respuestas antiguas que llegaron juntas en «Alergias».
+function separar_(h) {
+  const n = h.getLastRow() - 1;
+  if (n < 1) return;
+  const r = h.getRange(2, 5, n, 4);
+  r.setValues(r.getValues().map((f) => {
+    const m = /^Preboda: (.*?) \| Plato: (.*?) \| Talla: (.*?) \| Alergias: ([\s\S]*)$/.exec(f[0]);
+    if (!m) return f;
+    const alergias = m[4] === "ninguna" ? "" : m[4];
+    return [/^[=+\-@]/.test(alergias) ? "'" + alergias : alergias, m[1], m[2], m[3] === "-" ? "" : m[3]];
+  }));
 }
